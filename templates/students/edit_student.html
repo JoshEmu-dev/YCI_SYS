@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Edit Student | YCI SRPES</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Mono:wght@500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #f1f4f8;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+      color: #1e293b;
+    }
+
+    /* ── SHELL ───────────────────────────────────── */
+    .page-shell {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* ── BREADCRUMB ──────────────────────────────── */
+    .breadcrumb-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+    .breadcrumb-bar a {
+      color: #0284c7;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .breadcrumb-bar a:hover { text-decoration: underline; }
+    .breadcrumb-bar i { font-size: 10px; }
+
+    /* ── HERO HEADER ─────────────────────────────── */
+    .hero {
+      background: linear-gradient(120deg, #0369a1 0%, #0ea5e9 55%, #38bdf8 100%);
+      border-radius: 20px;
+      padding: 1.75rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; right: -50px; top: -60px;
+      width: 210px; height: 210px; border-radius: 50%;
+      background: rgba(255,255,255,.08); pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; right: 85px; bottom: -75px;
+      width: 155px; height: 155px; border-radius: 50%;
+      background: rgba(255,255,255,.06); pointer-events: none;
+    }
+    .hero-icon {
+      width: 58px; height: 58px; flex-shrink: 0;
+      background: rgba(255,255,255,.2);
+      border-radius: 15px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-icon i { font-size: 26px; color: #fff; }
+    .hero-text h1 {
+      font-size: 1.45rem; font-weight: 700;
+      color: #fff; letter-spacing: -.3px;
+    }
+    .hero-text p {
+      font-size: 13px; color: rgba(255,255,255,.82); margin-top: 3px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,.2);
+      color: #fff; font-size: 12px; font-weight: 600;
+      padding: 5px 14px; border-radius: 99px; margin-top: 10px;
+      border: 1px solid rgba(255,255,255,.25);
+    }
+
+    /* ── STUDENT NAME STRIP ──────────────────────── */
+    .student-strip {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.04);
+    }
+    .student-avatar {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: #e0f2fe; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 16px; color: #0369a1;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .student-strip-info p {
+      margin: 0; font-size: 13px; color: #94a3b8;
+    }
+    .student-strip-info strong {
+      font-size: 15px; font-weight: 700; color: #1e293b;
+    }
+    .edit-notice {
+      margin-left: auto;
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #fef9c3; color: #a16207;
+      border: 1px solid #fde68a;
+      font-size: 12px; font-weight: 600;
+      padding: 5px 12px; border-radius: 99px;
+    }
+
+    /* ── FORM CARD ───────────────────────────────── */
+    .form-card {
+      background: #fff;
+      border-radius: 20px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 3px rgba(0,0,0,.05), 0 4px 16px rgba(0,0,0,.04);
+      overflow: hidden;
+    }
+
+    .form-card-header {
+      background: linear-gradient(120deg, #0369a1, #0ea5e9);
+      padding: 1.1rem 1.75rem;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .form-card-header i { font-size: 17px; color: rgba(255,255,255,.9); }
+    .form-card-header h4 {
+      color: #fff; font-size: .95rem; font-weight: 700; margin: 0;
+    }
+
+    .form-card-body { padding: 2rem 1.75rem; }
+
+    /* ── SECTION LABEL ───────────────────────────── */
+    .section-label {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 11.5px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .09em;
+      color: #0284c7; margin-bottom: 1.5rem;
+    }
+    .section-label::after {
+      content: ''; flex: 1; height: 1px; background: #f1f5f9;
+    }
+
+    /* ── REQUIRED HINT ───────────────────────────── */
+    .req-hint { font-size: 12px; color: #94a3b8; margin-bottom: 1.4rem; }
+    .req-hint span { color: #0284c7; font-weight: 700; }
+
+    /* ── FIELD ───────────────────────────────────── */
+    .field-wrap { margin-bottom: 1.2rem; }
+
+    .field-label {
+      display: block;
+      font-size: 11.5px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .07em;
+      color: #475569; margin-bottom: 6px;
+    }
+    .field-label .req { color: #0284c7; margin-left: 2px; }
+
+    /* input shell */
+    .input-shell {
+      display: flex; align-items: stretch;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .input-shell:focus-within {
+      border-color: #0ea5e9;
+      box-shadow: 0 0 0 4px rgba(14,165,233,.1);
+    }
+
+    .field-icon {
+      width: 44px;
+      display: flex; align-items: center; justify-content: center;
+      background: #f8fafc;
+      border-right: 1.5px solid #e2e8f0;
+      color: #94a3b8; font-size: 14px;
+      flex-shrink: 0;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .input-shell:focus-within .field-icon {
+      background: #e0f2fe;
+      color: #0284c7;
+      border-right-color: #0ea5e9;
+    }
+
+    .input-shell input,
+    .input-shell select,
+    .input-shell textarea {
+      flex: 1;
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #1e293b;
+      background: transparent;
+      border-radius: 0 !important;
+      min-height: 44px;
+    }
+    .input-shell input::placeholder,
+    .input-shell textarea::placeholder { color: #cbd5e1; }
+    .input-shell select { cursor: pointer; }
+
+    .mono-shell input {
+      font-family: 'DM Mono', monospace;
+      font-size: 13.5px;
+      letter-spacing: .04em;
+    }
+
+    /* ── DIVIDER ─────────────────────────────────── */
+    .divider { height: 1px; background: #f1f5f9; margin: 1.75rem 0; }
+
+    /* ── FORM FOOTER ─────────────────────────────── */
+    .form-footer {
+      display: flex; align-items: center;
+      justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+
+    .btn-back {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #f1f5f9; color: #475569;
+      border: 1.5px solid #e2e8f0; border-radius: 12px;
+      padding: 10px 22px; font-size: 13.5px; font-weight: 600;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      text-decoration: none;
+      transition: background .15s, color .15s;
+    }
+    .btn-back:hover { background: #e2e8f0; color: #1e293b; }
+
+    .btn-update {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #0284c7; color: #fff;
+      border: none; border-radius: 12px;
+      padding: 10px 28px; font-size: 13.5px; font-weight: 700;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      cursor: pointer;
+      transition: background .15s, transform .15s, box-shadow .15s;
+      box-shadow: 0 2px 8px rgba(2,132,199,.25);
+    }
+    .btn-update:hover {
+      background: #0369a1;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(2,132,199,.3);
+    }
+    .btn-update:active { transform: translateY(0); }
+
+    /* ── FOOTER NOTE ─────────────────────────────── */
+    .footer-note {
+      text-align: center; font-size: 12px;
+      color: #94a3b8; margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-shell">
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb-bar">
+    <a href="{% url 'student_list' %}"><i class="fas fa-home"></i> Students</a>
+    <i class="fas fa-chevron-right"></i>
+    <span>Edit Student</span>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-icon"><i class="fas fa-user-edit"></i></div>
+    <div class="hero-text">
+      <h1>Edit Student</h1>
+      <p>Update student information in the YCI Student Result &amp; Performance Evaluation System</p>
+      <div class="hero-badge"><i class="fas fa-pen"></i> Editing Record</div>
+    </div>
+  </div>
+
+  <!-- Student identity strip -->
+  <div class="student-strip">
+    <div class="student-avatar">
+      {{ student.first_name|first|upper }}{{ student.last_name|first|upper }}
+    </div>
+    <div class="student-strip-info">
+      <strong>{{ student.first_name }} {{ student.last_name }}</strong>
+      <p>Reg. No: {{ student.reg_no }}</p>
+    </div>
+    <div class="edit-notice">
+      <i class="fas fa-pencil-alt" style="font-size:11px;"></i> Editing record
+    </div>
+  </div>
+
+  <!-- Form Card -->
+  <div class="form-card">
+
+    <div class="form-card-header">
+      <i class="fas fa-pen"></i>
+      <h4>Update Student Record</h4>
+    </div>
+
+    <div class="form-card-body">
+
+      <p class="req-hint"><span>*</span> Indicates a required field</p>
+
+      <form method="POST" novalidate>
+        {% csrf_token %}
+
+        <div class="section-label">
+          <i class="fas fa-user-circle"></i> Student Information
+        </div>
+
+        <div class="row g-0">
+
+          <!-- Registration Number -->
+          <div class="col-md-6 pe-md-3">
+            <div class="field-wrap">
+              <label class="field-label">Registration Number <span class="req">*</span></label>
+              <div class="input-shell mono-shell">
+                <div class="field-icon"><i class="fas fa-id-badge"></i></div>
+                {{ form.reg_no }}
+              </div>
+            </div>
+          </div>
+
+          <!-- Gender -->
+          <div class="col-md-6 ps-md-3">
+            <div class="field-wrap">
+              <label class="field-label">Gender <span class="req">*</span></label>
+              <div class="input-shell">
+                <div class="field-icon"><i class="fas fa-venus-mars"></i></div>
+                {{ form.gender }}
+              </div>
+            </div>
+          </div>
+
+          <!-- First Name -->
+          <div class="col-md-6 pe-md-3">
+            <div class="field-wrap">
+              <label class="field-label">First Name <span class="req">*</span></label>
+              <div class="input-shell">
+                <div class="field-icon"><i class="fas fa-user"></i></div>
+                {{ form.first_name }}
+              </div>
+            </div>
+          </div>
+
+          <!-- Last Name -->
+          <div class="col-md-6 ps-md-3">
+            <div class="field-wrap">
+              <label class="field-label">Last Name <span class="req">*</span></label>
+              <div class="input-shell">
+                <div class="field-icon"><i class="fas fa-user"></i></div>
+                {{ form.last_name }}
+              </div>
+            </div>
+          </div>
+
+          <!-- Date of Birth -->
+          <div class="col-md-6 pe-md-3">
+            <div class="field-wrap">
+              <label class="field-label">Date of Birth</label>
+              <div class="input-shell">
+                <div class="field-icon"><i class="fas fa-calendar-alt"></i></div>
+                {{ form.date_of_birth }}
+              </div>
+            </div>
+          </div>
+
+          <!-- Phone -->
+          <div class="col-md-6 ps-md-3">
+            <div class="field-wrap">
+              <label class="field-label">Phone Number</label>
+              <div class="input-shell">
+                <div class="field-icon"><i class="fas fa-phone"></i></div>
+                {{ form.phone }}
+              </div>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="col-12">
+            <div class="field-wrap">
+              <label class="field-label">Email Address</label>
+              <div class="input-shell">
+                <div class="field-icon"><i class="fas fa-envelope"></i></div>
+                {{ form.email }}
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="form-footer">
+          <a href="{% url 'student_list' %}" class="btn-back">
+            <i class="fas fa-arrow-left"></i> Back to Students
+          </a>
+          <button type="submit" class="btn-update">
+            <i class="fas fa-save"></i> Update Student
+          </button>
+        </div>
+
+      </form>
+
+      <div class="footer-note">
+        &copy; 2026 YCI Student Result &amp; Performance Evaluation System
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

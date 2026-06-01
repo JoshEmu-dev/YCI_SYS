@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>YCI Student Result System</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+
+            min-height:100vh;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            position:relative;
+            overflow:hidden;
+
+            font-family:'Segoe UI',sans-serif;
+
+            background:
+            linear-gradient(
+                135deg,
+                #b54708 0%,
+                #CC5500 20%,
+                #FF8C00 45%,
+                #0dcaf0 75%,
+                #198754 100%
+            );
+
+            background-size:300% 300%;
+
+            animation:gradientMove 15s ease infinite;
+        }
+
+        @keyframes gradientMove{
+
+            0%{
+                background-position:0% 50%;
+            }
+
+            50%{
+                background-position:100% 50%;
+            }
+
+            100%{
+                background-position:0% 50%;
+            }
+
+        }
+
+        /* Floating Glass Effects */
+
+        body::before{
+
+            content:'';
+
+            position:absolute;
+
+            width:400px;
+            height:400px;
+
+            background:rgba(255,255,255,.15);
+
+            border-radius:50%;
+
+            top:-150px;
+            left:-150px;
+
+            filter:blur(80px);
+        }
+
+        body::after{
+
+            content:'';
+
+            position:absolute;
+
+            width:350px;
+            height:350px;
+
+            background:rgba(255,255,255,.12);
+
+            border-radius:50%;
+
+            bottom:-120px;
+            right:-120px;
+
+            filter:blur(80px);
+        }
+
+        /* Login Card */
+
+        .login-card{
+
+            background:rgba(255,255,255,.15);
+
+            backdrop-filter:blur(20px);
+            -webkit-backdrop-filter:blur(20px);
+
+            border:1px solid rgba(255,255,255,.25);
+
+            border-radius:30px;
+
+            overflow:hidden;
+
+            box-shadow:
+            0 20px 50px rgba(0,0,0,.25);
+
+            transition:.4s;
+
+            position:relative;
+            z-index:10;
+        }
+
+        .login-card:hover{
+
+            transform:translateY(-5px);
+
+            box-shadow:
+            0 25px 60px rgba(0,0,0,.3);
+        }
+
+        /* Header */
+
+        .card-header{
+
+            background:
+            linear-gradient(
+                135deg,
+                rgba(204,85,0,.9),
+                rgba(255,140,0,.8)
+            );
+
+            border:none;
+
+            color:white;
+
+            padding:35px;
+        }
+
+        /* Logo */
+
+        .system-logo{
+
+            width:120px;
+            height:120px;
+
+            border-radius:50%;
+
+            background:rgba(255,255,255,.25);
+
+            border:2px solid rgba(255,255,255,.3);
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            margin:auto;
+            margin-bottom:20px;
+
+            backdrop-filter:blur(10px);
+        }
+
+        .system-logo i{
+
+            font-size:55px;
+
+            color:white;
+        }
+
+        .card-header h2{
+
+            font-weight:700;
+
+            margin-bottom:8px;
+        }
+
+        /* Body */
+
+        .card-body{
+
+            padding:35px;
+        }
+
+        .welcome-text{
+
+            color:white;
+
+            font-weight:700;
+        }
+
+        .welcome-subtitle{
+
+            color:rgba(255,255,255,.85);
+
+            font-size:14px;
+        }
+
+        /* Labels */
+
+        .form-label{
+
+            color:white;
+
+            font-weight:600;
+        }
+
+        /* Input Groups */
+
+        .input-group-text{
+
+            background:rgba(255,255,255,.15);
+
+            border:1px solid rgba(255,255,255,.25);
+
+            color:white;
+        }
+
+        .form-control{
+
+            background:rgba(255,255,255,.12);
+
+            border:1px solid rgba(255,255,255,.25);
+
+            color:white;
+
+            padding:14px;
+        }
+
+        .form-control::placeholder{
+
+            color:rgba(255,255,255,.75);
+        }
+
+        .form-control:focus{
+
+            background:rgba(255,255,255,.18);
+
+            color:white;
+
+            border-color:#0dcaf0;
+
+            box-shadow:
+            0 0 15px rgba(13,202,240,.4);
+        }
+
+        /* Login Button */
+
+        .btn-login{
+
+            background:
+            linear-gradient(
+                45deg,
+                #198754,
+                #0dcaf0
+            );
+
+            border:none;
+
+            color:white;
+
+            font-weight:700;
+
+            padding:14px;
+
+            border-radius:15px;
+
+            transition:.3s;
+        }
+
+        .btn-login:hover{
+
+            color:white;
+
+            transform:translateY(-3px);
+
+            box-shadow:
+            0 10px 25px rgba(13,202,240,.45);
+        }
+
+        /* Footer */
+
+        .footer-text{
+
+            text-align:center;
+
+            color:rgba(255,255,255,.85);
+
+            margin-top:20px;
+
+            font-size:13px;
+        }
+
+        /* Alert */
+
+        .alert{
+
+            border:none;
+
+            border-radius:12px;
+        }
+
+        /* Responsive */
+
+        @media(max-width:768px){
+
+            .card-header{
+
+                padding:25px;
+            }
+
+            .card-body{
+
+                padding:25px;
+            }
+
+            .system-logo{
+
+                width:100px;
+                height:100px;
+            }
+
+            .system-logo i{
+
+                font-size:45px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-5 col-md-7">
+
+            <div class="card login-card">
+
+                <div class="card-header text-center">
+
+                    <div class="system-logo">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+
+                    <h2>YCI Result System</h2>
+
+                    <p class="mb-0">
+                        Student Performance Evaluation Portal
+                    </p>
+
+                </div>
+
+                <div class="card-body">
+
+                    <h4 class="text-center welcome-text mb-2">
+                        Welcome Back
+                    </h4>
+
+                    <p class="text-center welcome-subtitle mb-4">
+                        Sign in to access your account
+                    </p>
+
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-danger">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Username
+                            </label>
+
+                            <div class="input-group">
+
+                                <span class="input-group-text">
+                                    <i class="fas fa-user"></i>
+                                </span>
+
+                                <input
+                                    type="text"
+                                    name="username"
+                                    class="form-control"
+                                    placeholder="Enter Username"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label class="form-label">
+                                Password
+                            </label>
+
+                            <div class="input-group">
+
+                                <span class="input-group-text">
+                                    <i class="fas fa-lock"></i>
+                                </span>
+
+                                <input
+                                    type="password"
+                                    name="password"
+                                    class="form-control"
+                                    placeholder="Enter Password"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="btn btn-login w-100">
+
+                            <i class="fas fa-right-to-bracket me-2"></i>
+
+                            Login
+
+                        </button>
+
+                    </form>
+
+                    <div class="footer-text">
+
+                        © 2026 YCI Student Result &
+                        Performance Evaluation System
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
