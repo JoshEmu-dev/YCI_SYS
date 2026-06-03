@@ -38,6 +38,11 @@ def admin_dashboard(request):
             2
         )
 
+
+    recent_results = Result.objects.order_by(
+        '-created_at'
+    )[:10]
+
     context = {
 
         "total_students": total_students,
@@ -54,7 +59,10 @@ def admin_dashboard(request):
 
         "pass_rate": pass_rate,
 
-        "average_gpa": average_gpa
+        "average_gpa": average_gpa,
+
+        # ADD THIS HERE
+        "recent_results": recent_results,
 
     }
 

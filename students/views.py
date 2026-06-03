@@ -1,9 +1,13 @@
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import (render,redirect,get_object_or_404)
 from django.db.models import Avg
 from datetime import date
-
-from students.models import Student
+from django.http import HttpResponse
+from reportlab.pdfgen import canvas
+from openpyxl import Workbook
+from .models import Student
+from .forms import StudentForm
 from results.models import Result
+
 
 
 def student_list(request):
@@ -33,18 +37,30 @@ def student_list(request):
 
 def add_student(request):
 
-    form = StudentForm(request.POST or None)
+    if request.method == "POST":
 
-    if form.is_valid():
+        form = StudentForm(
+            request.POST
+        )
 
-        form.save()
+        if form.is_valid():
 
-        return redirect('student_list')
+            form.save()
+
+            return redirect(
+                'student_list'
+            )
+
+    else:
+
+        form = StudentForm()
 
     return render(
         request,
         'students/add_student.html',
-        {'form': form}
+        {
+            'form': form
+        }
     )
 
 
@@ -55,16 +71,26 @@ def edit_student(request, pk):
         pk=pk
     )
 
-    form = StudentForm(
-        request.POST or None,
-        instance=student
-    )
+    if request.method == "POST":
 
-    if form.is_valid():
+        form = StudentForm(
+            request.POST,
+            instance=student
+        )
 
-        form.save()
+        if form.is_valid():
 
-        return redirect('student_list')
+            form.save()
+
+            return redirect(
+                'student_list'
+            )
+
+    else:
+
+        form = StudentForm(
+            instance=student
+        )
 
     return render(
         request,
@@ -83,9 +109,22 @@ def delete_student(request, pk):
         pk=pk
     )
 
-    student.delete()
+    if request.method == "POST":
 
-    return redirect('student_list')
+        student.delete()
+
+        return redirect(
+            'student_list'
+        )
+
+    return render(
+        request,
+        'students/delete_student.html',
+        {
+            'student': student
+        }
+    )
+
 
 def student_transcript(request, pk):
 
@@ -102,16 +141,23 @@ def student_transcript(request, pk):
         Avg('gpa')
     )['gpa__avg'] or 0
 
-    cgpa = round(average_gpa, 2)
+    cgpa = round(
+        average_gpa,
+        2
+    )
 
     if cgpa >= 4.5:
         remark = "Excellent"
+
     elif cgpa >= 3.5:
         remark = "Very Good"
+
     elif cgpa >= 2.5:
         remark = "Good"
+
     elif cgpa >= 2.0:
         remark = "Fair"
+
     else:
         remark = "Poor"
 
@@ -129,3 +175,95 @@ def student_transcript(request, pk):
         "students/student_transcript.html",
         context
     )
+
+def export_students_pdf(request):
+
+    response = HttpResponse(
+        content_type='application/pdf'
+    )
+
+    response['Content-Disposition'] = (
+        'attachment; filename="students.pdf"'
+    )
+
+    p = canvas.Canvas(response)
+
+    p.setFont("Helvetica-Bold", 16)
+    p.drawString(
+        50,
+        800,
+        "YCI Student List"
+    )
+
+    y = 760
+
+    students = Student.objects.all()
+
+    p.setFont("Helvetica", 10)
+
+    for student in students:
+
+        p.drawString(
+            50,
+            y,
+            f"{student.reg_no} | "
+            f"{student.full_name} | "
+            f"{student.programme}"
+        )
+
+        y -= 20
+
+        if y < 50:
+
+            p.showPage()
+
+            y = 800
+
+    p.save()
+
+    return response
+
+
+def export_students_excel(request):
+
+    workbook = Workbook()
+
+    sheet = workbook.active
+
+    sheet.title = "Students"
+
+    sheet.append([
+        "Registration No",
+        "Username",
+        "First Name",
+        "Last Name",
+        "Gender",
+        "Programme",
+        "Year"
+    ])
+
+    students = Student.objects.all()
+
+    for student in students:
+
+        sheet.append([
+            student.reg_no,
+            student.user.username if student.user else "",
+            student.first_name,
+            student.last_name,
+            student.gender,
+            student.programme,
+            student.year_of_study
+        ])
+
+    response = HttpResponse(
+        content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+    )
+
+    response['Content-Disposition'] = (
+        'attachment; filename="students.xlsx"'
+    )
+
+    workbook.save(response)
+
+    return response

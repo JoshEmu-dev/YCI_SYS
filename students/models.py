@@ -3,12 +3,14 @@ from accounts.models import User
 from datetime import datetime
 
 
-
 class Student(models.Model):
+
     user = models.OneToOneField(
         User,
         on_delete=models.CASCADE,
-        related_name="student"
+        related_name="student",
+        null=True,
+        blank=True
     )
 
     reg_no = models.CharField(
@@ -17,8 +19,13 @@ class Student(models.Model):
         blank=True
     )
 
-    first_name = models.CharField(max_length=100)
-    last_name = models.CharField(max_length=100)
+    first_name = models.CharField(
+        max_length=100
+    )
+
+    last_name = models.CharField(
+        max_length=100
+    )
 
     GENDER_CHOICES = [
         ("Male", "Male"),
@@ -32,11 +39,15 @@ class Student(models.Model):
 
     date_of_birth = models.DateField()
 
-    programme = models.CharField(max_length=100)
+    programme = models.CharField(
+        max_length=100
+    )
 
     year_of_study = models.PositiveIntegerField()
 
-    created_at = models.DateTimeField(auto_now_add=True)
+    created_at = models.DateTimeField(
+        auto_now_add=True
+    )
 
     class Meta:
         ordering = ["reg_no"]
@@ -55,24 +66,22 @@ class Student(models.Model):
             year = datetime.now().year
 
             last_student = Student.objects.order_by(
-                '-id'
+                "-id"
             ).first()
 
             if last_student:
 
                 try:
                     last_number = int(
-                        last_student.reg_no.split('/')[-1]
+                        last_student.reg_no.split("/")[-1]
                     )
 
                     new_number = last_number + 1
 
-                except:
-
+                except Exception:
                     new_number = 1
 
             else:
-
                 new_number = 1
 
             self.reg_no = (

@@ -29,6 +29,9 @@ urlpatterns = [
     path('students/',include('students.urls')),
     path('subjects/',include('subjects.urls')),
     path('results/',include('results.urls')),
-
-
+    path('lecturers/',include('lecturers.urls')),
+    path('courses/',include('courses.urls') ),
 ]
+
+
+

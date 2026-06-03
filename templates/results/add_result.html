@@ -15,160 +15,326 @@
 <style>
 
 :root{
-    --primary:#cc5500;
-    --secondary:#ff8c00;
+    --primary:#CC5500;
+    --secondary:#FF8C00;
     --success:#198754;
-    --bg:#f4f7fb;
+    --dark:#1e293b;
+    --bg:#eef4fa;
 }
 
 body{
-    background:var(--bg);
+    background:
+    linear-gradient(
+        135deg,
+        #eef4fa,
+        #f8fbff
+    );
     font-family:'Segoe UI',sans-serif;
+    min-height:100vh;
 }
 
 .page-header{
-    background:linear-gradient(
+
+    background:
+    linear-gradient(
         135deg,
         var(--primary),
         var(--secondary)
     );
+
     color:white;
-    border-radius:18px;
-    padding:25px;
+
+    border-radius:25px;
+
+    padding:35px;
+
     text-align:center;
-    margin-bottom:25px;
-    box-shadow:0 10px 25px rgba(0,0,0,.12);
+
+    margin-bottom:30px;
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,.15);
 }
 
 .page-header i{
-    font-size:40px;
-    margin-bottom:10px;
+
+    font-size:50px;
+
+    margin-bottom:15px;
 }
 
 .page-header h2{
+
     font-weight:700;
-    margin-bottom:5px;
+
+    margin-bottom:10px;
 }
 
 .page-header p{
+
     margin:0;
+
     opacity:.9;
 }
 
 .main-card{
+
     background:white;
+
     border:none;
-    border-radius:18px;
+
+    border-radius:25px;
+
     overflow:hidden;
-    box-shadow:0 8px 25px rgba(0,0,0,.08);
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.08);
 }
 
 .card-header-custom{
-    background:#fff7f1;
-    padding:18px 25px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #fff7f1,
+        #fff
+    );
+
+    padding:25px;
+
     border-bottom:1px solid #eee;
 }
 
 .card-header-custom h4{
-    margin:0;
+
     color:var(--primary);
+
     font-weight:700;
+
+    margin:0;
 }
 
 .section{
-    padding:25px;
+
+    padding:30px;
 }
 
 .section-title{
-    color:#334155;
+
+    font-size:20px;
+
     font-weight:700;
-    margin-bottom:20px;
-    font-size:18px;
+
+    color:var(--dark);
+
+    margin-bottom:25px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
 }
 
-.form-label{
-    font-weight:600;
-    color:#475569;
+.input-group-text{
+
+    background:var(--primary);
+
+    color:white;
+
+    border:none;
 }
 
-.form-select,
-.form-control{
-    border-radius:10px;
-    padding:12px;
+.form-control,
+.form-select{
+
+    height:50px;
+
+    border-radius:12px;
+
     border:1px solid #dbe2ea;
 }
 
-.form-select:focus,
-.form-control:focus{
+.form-control:focus,
+.form-select:focus{
+
     border-color:var(--secondary);
-    box-shadow:0 0 0 .15rem rgba(255,140,0,.15);
+
+    box-shadow:
+    0 0 0 .20rem rgba(255,140,0,.15);
 }
 
 .score-card{
+
     background:#f8fafc;
+
     border:1px solid #e2e8f0;
-    border-radius:15px;
-    padding:20px;
+
+    border-radius:20px;
+
+    padding:25px;
 }
 
 .score-box{
+
     background:white;
-    border-radius:12px;
-    padding:18px;
+
+    border-radius:15px;
+
+    padding:25px;
+
     text-align:center;
+
     border:1px solid #e2e8f0;
-    height:100%;
+
+    transition:.3s;
+}
+
+.score-box:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:
+    0 10px 20px rgba(0,0,0,.08);
 }
 
 .score-box i{
-    font-size:24px;
+
+    font-size:30px;
+
     color:var(--primary);
+
+    margin-bottom:12px;
+}
+
+.score-box label{
+
+    font-weight:600;
+
     margin-bottom:10px;
+
+    display:block;
+}
+
+.score-box input{
+
+    text-align:center;
+
+    font-size:20px;
+
+    font-weight:bold;
 }
 
 .summary-box{
-    background:linear-gradient(
+
+    background:
+    linear-gradient(
         135deg,
         #198754,
         #20c997
     );
+
     color:white;
-    border-radius:15px;
-    padding:20px;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    margin-top:25px;
+
     text-align:center;
-    margin-top:20px;
+}
+
+.summary-box small{
+
+    font-size:15px;
 }
 
 .summary-box h3{
-    margin:0;
+
+    margin-top:8px;
+
+    font-size:32px;
+
     font-weight:700;
 }
 
 .action-bar{
-    border-top:1px solid #eee;
-    padding:20px 25px;
+
     background:#fafafa;
+
+    border-top:1px solid #eee;
+
+    padding:25px;
+
+    display:flex;
+
+    justify-content:space-between;
 }
 
 .btn-back{
-    background:#64748b;
-    color:white;
-    border:none;
-    padding:10px 20px;
-    border-radius:10px;
-}
 
-.btn-save{
-    background:var(--success);
+    background:#64748b;
+
     color:white;
+
     border:none;
-    padding:10px 25px;
-    border-radius:10px;
+
+    padding:12px 25px;
+
+    border-radius:12px;
+
     font-weight:600;
 }
 
+.btn-back:hover{
+
+    background:#475569;
+
+    color:white;
+}
+
+.btn-save{
+
+    background:
+    linear-gradient(
+        135deg,
+        #198754,
+        #20c997
+    );
+
+    color:white;
+
+    border:none;
+
+    padding:12px 30px;
+
+    border-radius:12px;
+
+    font-weight:700;
+
+    transition:.3s;
+}
+
 .btn-save:hover{
-    background:#157347;
+
+    transform:translateY(-2px);
+
+    box-shadow:
+    0 8px 20px rgba(25,135,84,.25);
+
+    color:white;
+}
+
+.footer-note{
+
+    text-align:center;
+
+    padding:15px;
+
+    color:#64748b;
+
+    font-size:14px;
 }
 
 </style>
@@ -177,7 +343,7 @@ body{
 
 <body>
 
-<div class="container py-4">
+<div class="container py-5">
 
     <div class="page-header">
 
@@ -186,22 +352,24 @@ body{
         <h2>Student Result Entry</h2>
 
         <p>
-            Youth Christian Institute Result Management System
+            Youth Christian Institute Student Result & Performance Evaluation System
         </p>
 
     </div>
 
     <div class="row justify-content-center">
 
-        <div class="col-lg-10">
+        <div class="col-lg-11">
 
             <div class="main-card">
 
                 <div class="card-header-custom">
+
                     <h4>
                         <i class="fas fa-user-graduate me-2"></i>
                         Result Information
                     </h4>
+
                 </div>
 
                 <form method="POST">
@@ -210,27 +378,38 @@ body{
 
                     <div class="section">
 
+                        <h5 class="section-title">
+
+                            <i class="fas fa-info-circle"></i>
+
+                            Student Details
+
+                        </h5>
+
                         <div class="row g-4">
 
                             <div class="col-md-4">
-                                <label class="form-label">
-                                    Student
-                                </label>
+
+                                <label class="form-label">Student</label>
+
                                 {{ form.student }}
+
                             </div>
 
                             <div class="col-md-4">
-                                <label class="form-label">
-                                    Subject
-                                </label>
+
+                                <label class="form-label">Subject</label>
+
                                 {{ form.subject }}
+
                             </div>
 
                             <div class="col-md-4">
-                                <label class="form-label">
-                                    Semester
-                                </label>
+
+                                <label class="form-label">Semester</label>
+
                                 {{ form.semester }}
+
                             </div>
 
                         </div>
@@ -240,7 +419,11 @@ body{
                     <div class="section">
 
                         <h5 class="section-title">
+
+                            <i class="fas fa-file-signature"></i>
+
                             Assessment Scores
+
                         </h5>
 
                         <div class="score-card">
@@ -251,11 +434,9 @@ body{
 
                                     <div class="score-box">
 
-                                        <i class="fas fa-book"></i>
+                                        <i class="fas fa-book-open"></i>
 
-                                        <label class="form-label d-block">
-                                            Coursework
-                                        </label>
+                                        <label>Coursework</label>
 
                                         {{ form.coursework }}
 
@@ -269,9 +450,7 @@ body{
 
                                         <i class="fas fa-pen"></i>
 
-                                        <label class="form-label d-block">
-                                            Test
-                                        </label>
+                                        <label>Test</label>
 
                                         {{ form.test }}
 
@@ -285,9 +464,7 @@ body{
 
                                         <i class="fas fa-file-alt"></i>
 
-                                        <label class="form-label d-block">
-                                            Examination
-                                        </label>
+                                        <label>Examination</label>
 
                                         {{ form.exam }}
 
@@ -299,9 +476,9 @@ body{
 
                             <div class="summary-box">
 
-                                <small>Total Marks</small>
+                                <small>Total Marks & Grade</small>
 
-                                <h3>Calculated Automatically</h3>
+                                <h3>Auto Calculated</h3>
 
                             </div>
 
@@ -309,7 +486,7 @@ body{
 
                     </div>
 
-                    <div class="action-bar d-flex justify-content-between">
+                    <div class="action-bar">
 
                         <a href="{% url 'result_list' %}"
                            class="btn btn-back">
@@ -330,6 +507,12 @@ body{
                     </div>
 
                 </form>
+
+            </div>
+
+            <div class="footer-note">
+
+                © 2026 YCI Student Result & Performance Evaluation System
 
             </div>
 

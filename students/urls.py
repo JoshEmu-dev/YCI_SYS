@@ -1,34 +1,48 @@
 from django.urls import path
-from .views import *
+from . import views
 
 urlpatterns = [
+
     path(
         '',
-        student_list,
+        views.student_list,
         name='student_list'
     ),
 
     path(
         'add/',
-        add_student,
+        views.add_student,
         name='add_student'
     ),
 
     path(
         'edit/<int:pk>/',
-        edit_student,
+        views.edit_student,
         name='edit_student'
     ),
 
     path(
         'delete/<int:pk>/',
-        delete_student,
+        views.delete_student,
         name='delete_student'
     ),
 
     path(
         'transcript/<int:pk>/',
-        student_transcript,
+        views.student_transcript,
         name='student_transcript'
     ),
+
+    path(
+        'export/pdf/',
+        views.export_students_pdf,
+        name='export_students_pdf'
+    ),
+
+    path(
+        'export/excel/',
+        views.export_students_excel,
+        name='export_students_excel'
+    ),
+
 ]
