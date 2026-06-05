@@ -31,6 +31,9 @@ urlpatterns = [
     path('results/',include('results.urls')),
     path('lecturers/',include('lecturers.urls')),
     path('courses/',include('courses.urls') ),
+    path('reports/', include('reports.urls')),
+    path('reports/', include(('reports.urls', 'reports'), namespace='reports'))
+
 ]
 
 

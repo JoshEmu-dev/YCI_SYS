@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Report | YCI SRPES</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<style>
+
+:root{
+    --primary:#7f1d1d;
+    --secondary:#ea580c;
+    --success:#16a34a;
+    --info:#2563eb;
+    --pink:#db2777;
+    --border:#e2e8f0;
+    --bg:#f8fafc;
+    --text:#0f172a;
+    --muted:#64748b;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:var(--bg);
+    font-family:'Plus Jakarta Sans',sans-serif;
+    color:var(--text);
+}
+
+.container-fluid{
+    max-width:1500px;
+}
+
+/* ================= HEADER ================= */
+
+.page-header{
+    position:relative;
+    overflow:hidden;
+
+    background:linear-gradient(
+        135deg,
+        #7f1d1d,
+        #b91c1c,
+        #ea580c
+    );
+
+    color:white;
+    padding:35px;
+    border-radius:24px;
+    margin-bottom:25px;
+
+    box-shadow:
+        0 15px 40px rgba(127,29,29,.25);
+}
+
+.page-header::after{
+    content:"";
+    position:absolute;
+    width:280px;
+    height:280px;
+    border-radius:50%;
+    background:rgba(255,255,255,.08);
+    top:-100px;
+    right:-80px;
+}
+
+.page-header h1{
+    font-size:32px;
+    font-weight:800;
+}
+
+.page-header p{
+    opacity:.95;
+    margin-bottom:0;
+}
+
+/* ================= SUMMARY ================= */
+
+.summary-card{
+    background:white;
+    border-radius:18px;
+    padding:20px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.05);
+
+    transition:.3s;
+}
+
+.summary-card:hover{
+    transform:translateY(-5px);
+}
+
+.summary-card small{
+    color:var(--muted);
+    font-weight:600;
+}
+
+.summary-card h3{
+    margin-top:5px;
+    font-weight:800;
+}
+
+.summary-card i{
+    font-size:34px;
+}
+
+.students{
+    border-left:5px solid #ea580c;
+}
+
+.male{
+    border-left:5px solid #2563eb;
+}
+
+.female{
+    border-left:5px solid #db2777;
+}
+
+.programme{
+    border-left:5px solid #16a34a;
+}
+
+/* ================= CARD ================= */
+
+.main-card{
+    background:white;
+    border-radius:22px;
+    overflow:hidden;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.06);
+}
+
+/* ================= CARD HEADER ================= */
+
+.card-header-custom{
+    padding:22px 25px;
+    border-bottom:1px solid var(--border);
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.card-title{
+    font-size:22px;
+    font-weight:800;
+    color:var(--primary);
+}
+
+/* ================= BUTTONS ================= */
+
+.btn-export{
+    text-decoration:none;
+    color:white;
+
+    padding:10px 18px;
+    border-radius:12px;
+
+    font-weight:600;
+
+    transition:.3s;
+}
+
+.btn-export:hover{
+    color:white;
+    transform:translateY(-2px);
+}
+
+.btn-pdf{
+    background:#dc2626;
+}
+
+.btn-excel{
+    background:#16a34a;
+}
+
+/* ================= FILTERS ================= */
+
+.filters{
+    padding:20px;
+    border-bottom:1px solid var(--border);
+}
+
+.search-box{
+    position:relative;
+}
+
+.search-box i{
+    position:absolute;
+    left:15px;
+    top:16px;
+    color:#94a3b8;
+}
+
+.search-box input{
+    padding-left:45px;
+    height:48px;
+    border-radius:12px;
+}
+
+/* ================= TABLE ================= */
+
+.table{
+    margin-bottom:0;
+}
+
+.table thead{
+    background:var(--primary);
+}
+
+.table thead th{
+    color:white;
+    border:none;
+    padding:16px;
+    font-size:13px;
+    font-weight:700;
+    position:sticky;
+    top:0;
+    z-index:2;
+}
+
+.table tbody td{
+    padding:16px;
+    vertical-align:middle;
+}
+
+.table tbody tr{
+    transition:.2s;
+}
+
+.table tbody tr:hover{
+    background:#fff7ed;
+}
+
+/* ================= STUDENT PROFILE ================= */
+
+.student-profile{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.avatar-modern{
+    width:46px;
+    height:46px;
+
+    border-radius:50%;
+
+    background:linear-gradient(
+        135deg,
+        #ea580c,
+        #dc2626
+    );
+
+    color:white;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-weight:700;
+}
+
+.student-name{
+    font-weight:700;
+}
+
+/* ================= GENDER ================= */
+
+.gender-male{
+    background:#dbeafe;
+    color:#1d4ed8;
+
+    padding:6px 12px;
+    border-radius:50px;
+
+    font-size:12px;
+    font-weight:700;
+}
+
+.gender-female{
+    background:#fce7f3;
+    color:#be185d;
+
+    padding:6px 12px;
+    border-radius:50px;
+
+    font-size:12px;
+    font-weight:700;
+}
+
+/* ================= FOOTER ================= */
+
+.report-footer{
+    padding:18px 25px;
+
+    border-top:1px solid var(--border);
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:#f8fafc;
+}
+
+/* ================= EMPTY STATE ================= */
+
+.empty-state{
+    text-align:center;
+    padding:60px;
+}
+
+.empty-state i{
+    font-size:70px;
+    color:#94a3b8;
+}
+
+.empty-state h4{
+    margin-top:15px;
+    font-weight:700;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+    .page-header{
+        padding:25px;
+    }
+
+    .page-header h1{
+        font-size:24px;
+    }
+
+    .card-header-custom{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .report-footer{
+        flex-direction:column;
+        gap:10px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container-fluid py-4">
+
+    <!-- HEADER -->
+
+    <div class="page-header">
+
+        <h1>
+            <i class="fas fa-users me-2"></i>
+            Student Report
+        </h1>
+
+        <p>
+            Comprehensive list of registered students in the system.
+        </p>
+
+    </div>
+
+    <!-- SUMMARY CARDS -->
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-lg-3 col-md-6">
+            <div class="summary-card students">
+                <div>
+                    <small>Total Students</small>
+                    <h3>{{ students.count }}</h3>
+                </div>
+                <i class="fas fa-user-graduate text-warning"></i>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="summary-card male">
+                <div>
+                    <small>Male Students</small>
+                    <h3>{{ male_count }}</h3>
+                </div>
+                <i class="fas fa-mars text-primary"></i>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="summary-card female">
+                <div>
+                    <small>Female Students</small>
+                    <h3>{{ female_count }}</h3>
+                </div>
+                <i class="fas fa-venus" style="color:#db2777"></i>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="summary-card programme">
+                <div>
+                    <small>Programmes</small>
+                    <h3>{{ programme_count }}</h3>
+                </div>
+                <i class="fas fa-book-open text-success"></i>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MAIN CARD -->
+
+    <div class="main-card">
+
+        <!-- CARD HEADER -->
+
+        <div class="card-header-custom">
+
+            <div class="card-title">
+                <i class="fas fa-user-graduate me-2"></i>
+                Registered Students
+            </div>
+
+            <div class="d-flex gap-2">
+
+                <a href="{% url 'export_student_pdf' %}" class="btn-export btn-pdf">
+    <i class="fas fa-file-pdf"></i>
+    Export PDF
+</a>
+
+<a href="{% url 'export_student_excel' %}" class="btn-export btn-excel">
+    <i class="fas fa-file-excel"></i>
+    Export Excel
+</a>
+
+            </div>
+
+        </div>
+
+        <!-- FILTERS -->
+
+        <div class="filters">
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <div class="search-box">
+
+                        <i class="fas fa-search"></i>
+
+                        <input type="text"
+                               class="form-control"
+                               placeholder="Search student, registration number or username">
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <select class="form-select">
+                        <option>All Programmes</option>
+                    </select>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <select class="form-select">
+                        <option>All Years</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- TABLE -->
+
+        <div class="table-responsive">
+
+            <table class="table table-hover">
+
+                <thead>
+
+                <tr>
+                    <th>Student</th>
+                    <th>Reg Number</th>
+                    <th>Username</th>
+                    <th>Gender</th>
+                    <th>Programme</th>
+                    <th>Year</th>
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for student in students %}
+
+                <tr>
+
+                    <td>
+
+                        <div class="student-profile">
+
+                            <div class="avatar-modern">
+                                {{ student.first_name|first }}{{ student.last_name|first }}
+                            </div>
+
+                            <div>
+
+                                <div class="student-name">
+                                    {{ student.full_name }}
+                                </div>
+
+                                <small class="text-muted">
+                                    Student
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                    <td>{{ student.reg_no }}</td>
+
+                    <td>{{ student.user.username }}</td>
+
+                    <td>
+
+                        {% if student.gender == "Male" %}
+
+                        <span class="gender-male">
+                            <i class="fas fa-mars"></i>
+                            Male
+                        </span>
+
+                        {% else %}
+
+                        <span class="gender-female">
+                            <i class="fas fa-venus"></i>
+                            Female
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>{{ student.programme }}</td>
+
+                    <td>
+                        Year {{ student.year_of_study }}
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="6">
+
+                        <div class="empty-state">
+
+                            <i class="fas fa-user-slash"></i>
+
+                            <h4>
+                                No Students Found
+                            </h4>
+
+                            <p class="text-muted">
+                                There are currently no students registered in the system.
+                            </p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- FOOTER -->
+
+        <div class="report-footer">
+
+            <div>
+                <strong>Total Students:</strong>
+                {{ students.count }}
+            </div>
+
+            <div class="text-muted">
+                Generated by YCI SRPES
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

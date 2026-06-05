@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Reports Dashboard | YCI SRPES</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+:root{
+    --primary:#c2410c;
+    --secondary:#ea580c;
+    --dark:#0f172a;
+    --muted:#64748b;
+    --border:#e2e8f0;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    background:#f8fafc;
+    color:var(--dark);
+}
+
+.wrapper{
+    max-width:1300px;
+    margin:auto;
+    padding:20px;
+}
+
+/* ================= HEADER ================= */
+
+.dashboard-header{
+    background:linear-gradient(
+        135deg,
+        #c2410c,
+        #ea580c
+    );
+
+    color:white;
+    border-radius:20px;
+    padding:28px;
+    margin-bottom:20px;
+
+    box-shadow:0 10px 25px rgba(194,65,12,.20);
+}
+
+.dashboard-header h1{
+    font-size:28px;
+    font-weight:800;
+    margin-bottom:5px;
+}
+
+.dashboard-header p{
+    margin:0;
+    opacity:.9;
+    font-size:14px;
+}
+
+/* ================= WELCOME ================= */
+
+.welcome-box{
+    background:white;
+    border-radius:16px;
+    padding:18px;
+    margin-bottom:20px;
+    border:1px solid var(--border);
+    box-shadow:0 4px 12px rgba(0,0,0,.04);
+}
+
+.welcome-box h5{
+    font-weight:700;
+    margin-bottom:5px;
+}
+
+/* ================= STATS ================= */
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:16px;
+    margin-bottom:25px;
+}
+
+.stat-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:18px;
+    box-shadow:0 5px 15px rgba(0,0,0,.05);
+    transition:.3s;
+}
+
+.stat-card:hover{
+    transform:translateY(-4px);
+}
+
+.icon-box{
+    width:50px;
+    height:50px;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    margin-bottom:12px;
+}
+
+.icon-orange{
+    background:#ffedd5;
+    color:#ea580c;
+}
+
+.icon-red{
+    background:#fee2e2;
+    color:#dc2626;
+}
+
+.icon-blue{
+    background:#dbeafe;
+    color:#2563eb;
+}
+
+.icon-green{
+    background:#dcfce7;
+    color:#16a34a;
+}
+
+.stat-value{
+    font-size:28px;
+    font-weight:800;
+    line-height:1;
+}
+
+.stat-title{
+    font-size:13px;
+    color:var(--muted);
+    margin-top:5px;
+    margin-bottom:10px;
+}
+
+.progress{
+    height:6px;
+}
+
+/* ================= SECTION ================= */
+
+.section-card{
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    border:1px solid var(--border);
+    box-shadow:0 5px 15px rgba(0,0,0,.04);
+}
+
+.section-title{
+    font-size:22px;
+    font-weight:800;
+    margin-bottom:20px;
+}
+
+/* ================= REPORT CARDS ================= */
+
+.report-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:18px;
+}
+
+.report-card{
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:20px;
+    transition:.3s;
+    background:white;
+}
+
+.report-card:hover{
+    border-color:#ea580c;
+    transform:translateY(-4px);
+    box-shadow:0 10px 20px rgba(234,88,12,.08);
+}
+
+.report-card i{
+    font-size:36px;
+    color:#ea580c;
+    margin-bottom:12px;
+}
+
+.report-card h5{
+    font-size:18px;
+    font-weight:700;
+    margin-bottom:8px;
+}
+
+.report-card p{
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:15px;
+}
+
+/* ================= BUTTONS ================= */
+
+.btn-report{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+
+    padding:10px 18px;
+
+    background:linear-gradient(
+        135deg,
+        #c2410c,
+        #ea580c
+    );
+
+    color:white;
+    text-decoration:none;
+    border-radius:10px;
+    font-size:14px;
+    font-weight:600;
+}
+
+.btn-report:hover{
+    color:white;
+}
+
+.quick-actions{
+    margin-top:25px;
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.action-btn{
+    text-decoration:none;
+    padding:10px 16px;
+    border-radius:10px;
+    font-size:14px;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.pdf-btn{
+    background:#fee2e2;
+    color:#dc2626;
+}
+
+.excel-btn{
+    background:#dcfce7;
+    color:#15803d;
+}
+
+.print-btn{
+    background:#dbeafe;
+    color:#2563eb;
+}
+
+/* ================= FOOTER ================= */
+
+.footer{
+    text-align:center;
+    margin-top:20px;
+    color:#94a3b8;
+    font-size:14px;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:992px){
+
+    .stats-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:576px){
+
+    .wrapper{
+        padding:12px;
+    }
+
+    .stats-grid{
+        grid-template-columns:1fr;
+    }
+
+    .dashboard-header h1{
+        font-size:22px;
+    }
+
+    .report-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="wrapper">
+
+    <!-- HEADER -->
+
+    <div class="dashboard-header">
+        <h1>
+            <i class="fas fa-chart-pie"></i>
+            Reports Dashboard
+        </h1>
+
+        <p>
+            Youth Christian Institute Student Result &
+            Performance Evaluation System
+        </p>
+    </div>
+
+    <!-- WELCOME -->
+
+    <div class="welcome-box">
+        <h5>Welcome to the Reports Center</h5>
+
+        <p class="text-secondary mb-0">
+            Generate reports, monitor performance,
+            export records and analyze academic progress.
+        </p>
+    </div>
+
+    <!-- STATS -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+
+            <div class="icon-box icon-orange">
+                <i class="fas fa-user-graduate"></i>
+            </div>
+
+            <div class="stat-value">
+                {{ student_count }}
+            </div>
+
+            <div class="stat-title">
+                Total Students
+            </div>
+
+            <div class="progress">
+                <div class="progress-bar bg-warning"
+                     style="width:90%">
+                </div>
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="icon-box icon-red">
+                <i class="fas fa-file-alt"></i>
+            </div>
+
+            <div class="stat-value">
+                {{ result_count }}
+            </div>
+
+            <div class="stat-title">
+                Total Results
+            </div>
+
+            <div class="progress">
+                <div class="progress-bar bg-danger"
+                     style="width:85%">
+                </div>
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="icon-box icon-blue">
+                <i class="fas fa-book"></i>
+            </div>
+
+            <div class="stat-value">
+                {{ course_count }}
+            </div>
+
+            <div class="stat-title">
+                Total Courses
+            </div>
+
+            <div class="progress">
+                <div class="progress-bar bg-primary"
+                     style="width:75%">
+                </div>
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="icon-box icon-green">
+                <i class="fas fa-chart-line"></i>
+            </div>
+
+            <div class="stat-value">
+                98%
+            </div>
+
+            <div class="stat-title">
+                Performance Rate
+            </div>
+
+            <div class="progress">
+                <div class="progress-bar bg-success"
+                     style="width:98%">
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- REPORTS -->
+
+    <div class="section-card">
+
+        <div class="section-title">
+            Available Reports
+        </div>
+
+        <div class="report-grid">
+
+            <div class="report-card">
+
+                <i class="fas fa-users"></i>
+
+                <h5>Students Report</h5>
+
+                <p>
+                    View all registered students and academic records.
+                </p>
+
+                <a href="{% url 'student_report' %}"
+                   class="btn-report">
+
+                    <i class="fas fa-arrow-right"></i>
+                    View Report
+
+                </a>
+
+            </div>
+
+            <div class="report-card">
+
+                <i class="fas fa-file-lines"></i>
+
+                <h5>Results Report</h5>
+
+                <p>
+                    Analyze examination results and grading statistics.
+                </p>
+
+                <a href="{% url 'result_report' %}"
+                   class="btn-report">
+
+                    <i class="fas fa-arrow-right"></i>
+                    View Report
+
+                </a>
+
+            </div>
+
+            <div class="report-card">
+
+                <i class="fas fa-chart-column"></i>
+
+                <h5>Performance Report</h5>
+
+                <p>
+                    Review student performance and academic trends.
+                </p>
+
+                <a href="{% url 'performance_report' %}"
+                   class="btn-report">
+
+                    <i class="fas fa-arrow-right"></i>
+                    View Report
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- ACTIONS -->
+
+        <div class="quick-actions">
+
+            <a href="#" class="action-btn pdf-btn">
+                <i class="fas fa-file-pdf"></i>
+                Export PDF
+            </a>
+
+            <a href="#" class="action-btn excel-btn">
+                <i class="fas fa-file-excel"></i>
+                Export Excel
+            </a>
+
+            <a href="javascript:window.print()"
+               class="action-btn print-btn">
+                <i class="fas fa-print"></i>
+                Print Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        © 2026 YCI Student Result & Performance Evaluation System
+    </div>
+
+</div>
+
+</body>
+</html>
+
