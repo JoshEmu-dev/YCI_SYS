@@ -4,6 +4,7 @@ from django.db.models import Avg
 from students.models import Student
 from .models import Result
 from .forms import ResultForm
+from django.contrib.auth.decorators import login_required
 
 
 def result_list(request):
@@ -21,14 +22,24 @@ def result_list(request):
 
 def add_result(request):
 
+    subject_id = request.GET.get('subject')
+
     form = ResultForm(request.POST or None)
 
-    if form.is_valid():
+    if subject_id:
+        form.fields['subject'].initial = subject_id
 
-        form.save()
+    if form.is_valid():
+        result = form.save()
+
+        from performance.utils import update_performance
+
+        update_performance(
+            result.student,
+            result.semester
+        )
 
         return redirect('result_list')
-
     return render(
         request,
         'results/add_result.html',
@@ -37,7 +48,7 @@ def add_result(request):
         }
     )
 
-
+@login_required
 def edit_result(request, pk):
 
     result = get_object_or_404(
@@ -51,8 +62,14 @@ def edit_result(request, pk):
     )
 
     if form.is_valid():
+        result = form.save()
 
-        form.save()
+        from performance.utils import update_performance
+
+        update_performance(
+            result.student,
+            result.semester
+        )
 
         return redirect('result_list')
 
@@ -65,7 +82,7 @@ def edit_result(request, pk):
         }
     )
 
-
+@login_required
 def delete_result(request, pk):
 
     result = get_object_or_404(
@@ -77,7 +94,7 @@ def delete_result(request, pk):
 
     return redirect('result_list')
 
-
+@login_required
 def student_transcript(request, student_id):
 
     student = get_object_or_404(
@@ -100,5 +117,31 @@ def student_transcript(request, student_id):
             'student': student,
             'results': results,
             'average_gpa': average_gpa
+        }
+    )
+
+@login_required
+def student_transcript(request, student_id):
+
+    student = get_object_or_404(
+        Student,
+        id=student_id
+    )
+
+    results = Result.objects.filter(
+        student=student
+    )
+
+    performance = Performance.objects.filter(
+        student=student
+    ).first()
+
+    return render(
+        request,
+        'results/transcript.html',
+        {
+            'student': student,
+            'results': results,
+            'performance': performance,
         }
     )

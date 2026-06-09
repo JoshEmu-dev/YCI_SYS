@@ -48,7 +48,9 @@ INSTALLED_APPS = [
     'dashboard',
     'academic_year',
     'semesters',
-    'parents'
+    'parents',
+    'performance',
+    'attendance',
 ]
 
 MIDDLEWARE = [

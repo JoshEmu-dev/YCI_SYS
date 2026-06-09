@@ -19,8 +19,8 @@
 
 :root{
 
-    --burnt-orange:#CC5500;
-    --orange:#FF8C00;
+    --burnt-orange: #1456f8;
+    --orange: #088bf4;
     --bg:#f4f7fc;
     --white:#ffffff;
 
@@ -30,6 +30,7 @@ body{
 
     background:var(--bg);
     font-family:'Segoe UI',sans-serif;
+
 
 }
 
@@ -221,6 +222,26 @@ body{
 
 }
 
+.dashboard-btn{
+
+    font-weight:bold;
+
+    border-radius:12px;
+
+    color:#1456f8 !important;
+
+    border:none;
+
+}
+
+.dashboard-btn:hover{
+
+    background:#f1f5f9;
+
+    color:#1456f8 !important;
+
+}
+
 </style>
 
 </head>
@@ -231,25 +252,36 @@ body{
 
     <!-- HEADER -->
 
-    <div class="header d-flex justify-content-between align-items-center">
+<div class="header d-flex justify-content-between align-items-center flex-wrap">
 
-        <div>
+    <div>
 
-            <h2>
+        <h2>
 
-                <i class="fas fa-chalkboard-teacher"></i>
+            <i class="fas fa-chalkboard-teacher"></i>
 
-                Lecturers Management
+            Lecturers Management
 
-            </h2>
+        </h2>
 
-            <p class="mb-0">
+        <p class="mb-0">
 
-                Manage all lecturers in the YCI Student Result & Performance Evaluation System
+            Manage all lecturers in the YCI Student Result & Performance Evaluation System
 
-            </p>
+        </p>
 
-        </div>
+    </div>
+
+    <div class="d-flex gap-2">
+
+        <a href="{% url 'admin_dashboard' %}"
+           class="btn btn-light btn-lg dashboard-btn">
+
+            <i class="fas fa-arrow-left"></i>
+
+            Dashboard
+
+        </a>
 
         <a href="{% url 'add_lecturer' %}"
            class="btn btn-light btn-lg add-btn">
@@ -262,6 +294,7 @@ body{
 
     </div>
 
+</div>
     <!-- CONTENT CARD -->
 
     <div class="table-card">

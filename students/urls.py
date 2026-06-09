@@ -1,5 +1,7 @@
 from django.urls import path
 from . import views
+from .views import (student_dashboard,my_courses,)
+
 
 urlpatterns = [
 
@@ -43,6 +45,24 @@ urlpatterns = [
         'export/excel/',
         views.export_students_excel,
         name='export_students_excel'
+    ),
+
+path(
+    "students/<int:pk>/",
+    views.student_detail,
+    name="student_detail"
+),
+
+path(
+        'dashboard/',
+        student_dashboard,
+        name='student_dashboard'
+    ),
+
+path(
+        'my-courses/',
+        my_courses,
+        name='my_courses'
     ),
 
 ]

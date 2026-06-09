@@ -5,11 +5,16 @@ from semesters.models import Semester
 
 class Subject(models.Model):
 
-    code = models.CharField(
-        max_length=20,
-        unique=True
-    )
+    code = models.CharField(max_length=20, unique=True)
 
+    name = models.CharField(max_length=200)
+
+    lecturer = models.ForeignKey(
+        Lecturer,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True
+    )
     name = models.CharField(
         max_length=200
     )

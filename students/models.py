@@ -1,6 +1,8 @@
 from django.db import models
 from accounts.models import User
 from datetime import datetime
+from subjects.models import Subject
+
 
 
 class Student(models.Model):
@@ -48,6 +50,11 @@ class Student(models.Model):
     created_at = models.DateTimeField(
         auto_now_add=True
     )
+    subjects = models.ManyToManyField(
+        Subject,
+        blank=True,
+        related_name='students'
+    )
 
     class Meta:
         ordering = ["reg_no"]
@@ -89,3 +96,4 @@ class Student(models.Model):
             )
 
         super().save(*args, **kwargs)
+

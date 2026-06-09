@@ -153,27 +153,27 @@
         Parent Portal
     </h3>
 
-    <a href="#">
+    <a href="{% url 'parent_dashboard' %}">
         <i class="fas fa-home me-2"></i>
         Dashboard
     </a>
 
-    <a href="#">
+    <a href="{% url 'child_profile' %}">
         <i class="fas fa-user-graduate me-2"></i>
         Child Profile
     </a>
 
-    <a href="#">
+    <a href="{% url 'parent_results' %}">
         <i class="fas fa-chart-line me-2"></i>
         Results
     </a>
 
-    <a href="#">
+    <a href="{% url 'parent_attendance' %}">
         <i class="fas fa-calendar-check me-2"></i>
         Attendance
     </a>
 
-    <a href="#">
+    <a href="{% url 'report_card' %}">
         <i class="fas fa-file-alt me-2"></i>
         Report Cards
     </a>
@@ -184,20 +184,76 @@
     </a>
 
 </div>
-
 <div class="main-content">
 
     <div class="topbar">
 
-        <h2>
-            Welcome Parent 👋
-        </h2>
+        <div class="d-flex justify-content-between align-items-center">
 
-        <small class="text-muted">
-            Monitor your child's academic performance and progress
-        </small>
+            <div>
+
+                <h2 class="fw-bold">
+                    Welcome {{ request.user.first_name }}
+                </h2>
+
+                <small class="text-muted">
+                    Monitor your child's academic performance
+                </small>
+
+            </div>
+
+            <div>
+
+                <span class="badge bg-success p-2">
+                    Parent Portal
+                </span>
+
+            </div>
+
+        </div>
 
     </div>
+
+    <!-- Child Information -->
+
+    <div class="card border-0 shadow-sm mb-4 rounded-4">
+
+        <div class="card-body">
+
+            <h4 class="mb-4">
+                <i class="fas fa-user-graduate text-primary"></i>
+                Child Information
+            </h4>
+
+            <div class="row">
+
+                <div class="col-md-3">
+                    <strong>Name</strong>
+                    <p>{{ student.full_name }}</p>
+                </div>
+
+                <div class="col-md-3">
+                    <strong>Registration No</strong>
+                    <p>{{ student.reg_no }}</p>
+                </div>
+
+                <div class="col-md-3">
+                    <strong>Programme</strong>
+                    <p>{{ student.programme }}</p>
+                </div>
+
+                <div class="col-md-3">
+                    <strong>Year</strong>
+                    <p>{{ student.year_of_study }}</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Statistics -->
 
     <div class="row g-4 mb-4">
 
@@ -210,11 +266,8 @@
                     <div class="d-flex justify-content-between">
 
                         <div>
-
-                            <h5>Average Score</h5>
-
-                            <h2>78%</h2>
-
+                            <h6>Average Score</h6>
+                            <h2>{{ performance.average }}%</h2>
                         </div>
 
                         <i class="fas fa-chart-bar card-icon"></i>
@@ -236,14 +289,11 @@
                     <div class="d-flex justify-content-between">
 
                         <div>
-
-                            <h5>Attendance</h5>
-
-                            <h2>92%</h2>
-
+                            <h6>Total Results</h6>
+                            <h2>{{ results.count }}</h2>
                         </div>
 
-                        <i class="fas fa-calendar-check card-icon"></i>
+                        <i class="fas fa-file-alt card-icon"></i>
 
                     </div>
 
@@ -262,11 +312,8 @@
                     <div class="d-flex justify-content-between">
 
                         <div>
-
-                            <h5>Subjects</h5>
-
-                            <h2>8</h2>
-
+                            <h6>Total Marks</h6>
+                            <h2>{{ performance.total_marks }}</h2>
                         </div>
 
                         <i class="fas fa-book-open card-icon"></i>
@@ -288,11 +335,8 @@
                     <div class="d-flex justify-content-between">
 
                         <div>
-
-                            <h5>GPA</h5>
-
-                            <h2>4.2</h2>
-
+                            <h6>Current GPA</h6>
+                            <h2>{{ performance.gpa }}</h2>
                         </div>
 
                         <i class="fas fa-award card-icon"></i>
@@ -307,67 +351,90 @@
 
     </div>
 
+    <!-- Academic Summary -->
+
+    <div class="card border-0 shadow-sm rounded-4 mb-4">
+
+        <div class="card-body text-center">
+
+            <h4 class="mb-3">
+                Academic Standing
+            </h4>
+
+            <h1 class="text-primary fw-bold">
+                {{ performance.grade }}
+            </h1>
+
+            <p class="text-muted">
+                Current Semester Grade
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Recent Results -->
+
     <div class="activity-card">
 
-        <h4 class="mb-3">
-            Recent Academic Activities
+        <h4 class="mb-4">
+
+            <i class="fas fa-chart-line text-primary"></i>
+
+            Recent Results
+
         </h4>
 
         <table class="table table-hover">
 
-            <thead>
+            <thead class="table-primary">
 
                 <tr>
-                    <th>Date</th>
-                    <th>Activity</th>
-                    <th>Status</th>
+                    <th>Subject</th>
+                    <th>Coursework</th>
+                    <th>Test</th>
+                    <th>Exam</th>
+                    <th>Total</th>
+                    <th>Grade</th>
                 </tr>
 
             </thead>
 
             <tbody>
 
+                {% for result in results %}
+
                 <tr>
 
-                    <td>31 May 2026</td>
-
-                    <td>Semester Results Published</td>
+                    <td>{{ result.subject }}</td>
+                    <td>{{ result.coursework }}</td>
+                    <td>{{ result.test }}</td>
+                    <td>{{ result.exam }}</td>
+                    <td>{{ result.total }}</td>
 
                     <td>
+
                         <span class="badge bg-success">
-                            Available
+                            {{ result.grade }}
                         </span>
+
                     </td>
 
                 </tr>
+
+                {% empty %}
 
                 <tr>
 
-                    <td>28 May 2026</td>
+                    <td colspan="6" class="text-center">
 
-                    <td>Attendance Updated</td>
+                        No results available
 
-                    <td>
-                        <span class="badge bg-primary">
-                            Updated
-                        </span>
                     </td>
 
                 </tr>
 
-                <tr>
-
-                    <td>25 May 2026</td>
-
-                    <td>Coursework Marks Uploaded</td>
-
-                    <td>
-                        <span class="badge bg-warning text-dark">
-                            New
-                        </span>
-                    </td>
-
-                </tr>
+                {% endfor %}
 
             </tbody>
 
@@ -376,6 +443,8 @@
     </div>
 
 </div>
+
+
 
 </body>
 </html>

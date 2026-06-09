@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Performance Dashboard | YCI SRPES</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet">
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+:root{
+    --primary:#008fcc;
+    --secondary:#0d6efd;
+    --success:#198754;
+    --light:#f5f9fc;
+}
+
+body{
+    background:var(--light);
+    font-family:'Segoe UI',sans-serif;
+}
+
+.dashboard-header{
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+    color:white;
+    padding:30px;
+    border-radius:20px;
+    margin-bottom:25px;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.dashboard-header h2{
+    font-weight:700;
+}
+
+.stat-card{
+    border:none;
+    border-radius:18px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.stat-card:hover{
+    transform:translateY(-4px);
+}
+
+.stat-card .card-body{
+    padding:25px;
+}
+
+.stat-card h2{
+    font-weight:700;
+}
+
+.table-card{
+    border:none;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.table thead{
+    background:var(--primary);
+    color:white;
+}
+
+.table th{
+    text-align:center;
+    vertical-align:middle;
+}
+
+.table td{
+    text-align:center;
+    vertical-align:middle;
+}
+
+.badge-grade{
+    padding:8px 14px;
+    font-size:13px;
+}
+
+.top-student{
+    background:linear-gradient(
+        135deg,
+        #ffc107,
+        #ff9800
+    );
+    color:white;
+}
+
+.total-students{
+    background:linear-gradient(
+        135deg,
+        #198754,
+        #20c997
+    );
+    color:white;
+}
+
+.records-card{
+    background:linear-gradient(
+        135deg,
+        #0d6efd,
+        #4fc3f7
+    );
+    color:white;
+}
+
+.footer-note{
+    text-align:center;
+    color:#6c757d;
+    margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container py-4">
+
+    <div class="dashboard-header">
+
+        <h2>
+            <i class="fas fa-chart-line"></i>
+            Student Performance Dashboard
+        </h2>
+
+        <p class="mb-0">
+            Youth Christian Institute Student Result & Performance Evaluation System
+        </p>
+
+    </div>
+
+    <div class="row mb-4">
+
+        <div class="col-md-4 mb-3">
+
+            <div class="card stat-card top-student">
+
+                <div class="card-body text-center">
+
+                    <h5> Top Student</h5>
+
+                    {% if performances %}
+
+                    <h4>
+                        {{ performances.0.student.full_name }}
+                    </h4>
+
+                    <p class="mb-0">
+                        GPA: {{ performances.0.gpa|floatformat:2 }}
+                    </p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4 mb-3">
+
+            <div class="card stat-card total-students">
+
+                <div class="card-body text-center">
+
+                    <h5>
+                        <i class="fas fa-user-graduate"></i>
+                        Students
+                    </h5>
+
+                    <h2>
+                        {{ performances|length }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4 mb-3">
+
+            <div class="card stat-card records-card">
+
+                <div class="card-body text-center">
+
+                    <h5>
+                        <i class="fas fa-file-alt"></i>
+                        Records
+                    </h5>
+
+                    <h2>
+                        {{ performances|length }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card table-card">
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+
+                        <tr>
+                            <th>Position</th>
+                            <th>Student</th>
+                            <th>Reg No</th>
+                            <th>Semester</th>
+                            <th>Total Marks</th>
+                            <th>Average</th>
+                            <th>GPA</th>
+                            <th>Grade</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% for p in performances %}
+
+                        <tr>
+
+                            <td>
+                                <span class="badge bg-dark">
+                                     {{ forloop.counter }}
+                                        </span>
+                                    </td>
+
+                            <td>
+                                {{ p.student.full_name }}
+                            </td>
+
+                            <td>
+                                {{ p.student.reg_no }}
+                            </td>
+
+                            <td>
+                                {{ p.semester }}
+                            </td>
+
+                            <td>
+                                {{ p.total_marks }}
+                            </td>
+
+                            <td>
+                                {{ p.average|floatformat:2 }}
+                            </td>
+
+                            <td>
+                                <span class="badge bg-primary">
+                                    {{ p.gpa|floatformat:2 }}
+                                </span>
+                            </td>
+
+                            <td>
+
+                                {% if p.grade == 'A+' or p.grade == 'A' %}
+                                    <span class="badge bg-success badge-grade">
+                                        {{ p.grade }}
+                                    </span>
+
+                                {% elif p.grade == 'B+' or p.grade == 'B' %}
+                                    <span class="badge bg-info badge-grade">
+                                        {{ p.grade }}
+                                    </span>
+
+                                {% elif p.grade == 'C+' %}
+                                    <span class="badge bg-warning badge-grade">
+                                        {{ p.grade }}
+                                    </span>
+
+                                {% else %}
+                                    <span class="badge bg-danger badge-grade">
+                                        {{ p.grade }}
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+
+                            <td colspan="8" class="text-center py-4">
+
+                                <i class="fas fa-info-circle"></i>
+
+                                No performance records found.
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer-note">
+
+        © 2026 Youth Christian Institute - Performance Monitoring System
+
+    </div>
+
+</div>
+
+</body>
+</html>
+

@@ -5,8 +5,9 @@ from students.models import Student
 from lecturers.models import Lecturer
 from subjects.models import Subject
 from results.models import Result
+from django.contrib.auth.decorators import login_required
 
-
+@login_required
 def admin_dashboard(request):
 
     total_students = Student.objects.count()
@@ -74,14 +75,35 @@ def admin_dashboard(request):
 
 
 
+@login_required
 def lecturer_dashboard(request):
+
+    total_students = Student.objects.count()
+
+    total_subjects = Subject.objects.count()
+
+    total_results = Result.objects.count()
+
+    pass_count = Result.objects.filter(
+        remark='PASS'
+    ).count()
+
+    context = {
+
+        'total_students': total_students,
+        'total_subjects': total_subjects,
+        'total_results': total_results,
+        'pass_count': pass_count,
+
+    }
 
     return render(
         request,
-        "dashboard/lecturer_dashboard.html"
+        'lecturers/lecturer_dashboard.html',
+        context
     )
 
-
+@login_required
 def student_dashboard(request):
 
     return render(
@@ -96,3 +118,5 @@ def parent_dashboard(request):
         request,
         "dashboard/parent_dashboard.html"
     )
+
+

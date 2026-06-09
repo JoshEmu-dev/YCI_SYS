@@ -8,8 +8,39 @@ from django.db.models import Q
 
 from .models import Lecturer
 from .forms import LecturerForm
+from django.contrib.auth.decorators import login_required
+from subjects.models import Subject
+from students.models import Student
+from performance.models import Performance
+from results.models import Result
 
+@login_required
+def lecturer_dashboard(request):
 
+    total_subjects = Subject.objects.count()
+
+    total_students = Student.objects.count()
+
+    total_results = Result.objects.count()
+
+    pending_results = max(
+        total_students - total_results,
+        0
+    )
+
+    context = {
+        'total_subjects': total_subjects,
+        'total_students': total_students,
+        'total_results': total_results,
+        'pending_results': pending_results,
+    }
+
+    return render(
+        request,
+        'lecturers/lecturer_dashboard.html',
+        context
+    )
+@login_required
 def lecturer_list(request):
 
     lecturers = Lecturer.objects.all()
@@ -36,7 +67,7 @@ def lecturer_list(request):
         }
     )
 
-
+@login_required
 def add_lecturer(request):
 
     if request.method == "POST":
@@ -63,7 +94,7 @@ def add_lecturer(request):
         }
     )
 
-
+@login_required
 def edit_lecturer(request, id):
 
     lecturer = get_object_or_404(
@@ -101,7 +132,7 @@ def edit_lecturer(request, id):
         }
     )
 
-
+@login_required
 def delete_lecturer(request, id):
 
     lecturer = get_object_or_404(
@@ -124,3 +155,42 @@ def delete_lecturer(request, id):
             'lecturer': lecturer
         }
     )
+
+@login_required
+def my_subjects(request):
+
+    subjects = Subject.objects.all()
+
+    return render(
+        request,
+        'lecturers/my_subjects.html',
+        {
+            'subjects': subjects
+        }
+    )
+
+@login_required
+def my_students(request):
+
+    students = Student.objects.all()
+
+    return render(
+        request,
+        'lecturers/my_students.html',
+        {
+            'students': students
+        }
+    )
+
+
+def performance_detail(request):
+    performances = Performance.objects.all()
+
+    return render(
+        request,
+        'performance/performance_detail.html',
+        {
+            'performances': performances
+        }
+    )
+

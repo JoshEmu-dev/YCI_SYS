@@ -22,8 +22,8 @@ urlpatterns = [
     ),
 
     path(
-        'parent-dashboard/',
+        'parentss-dashboard/',
         parent_dashboard,
-        name='parent_dashboard'
+        name='parents_dashboard'
     ),
 ]

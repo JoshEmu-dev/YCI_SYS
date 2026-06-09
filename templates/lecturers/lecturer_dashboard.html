@@ -158,22 +158,21 @@
         Dashboard
     </a>
 
-    <a href="#">
-        <i class="fas fa-book me-2"></i>
-        My Subjects
-    </a>
+    <a href="{% url 'my_subjects' %}" class="menu-link">
+    <i class="fas fa-book"></i>
+    <span>My Subjects</span>
+</a>
 
-    <a href="#">
+    <a href="{% url 'my_students' %}">
         <i class="fas fa-user-graduate me-2"></i>
         Students
     </a>
 
-    <a href="#">
-        <i class="fas fa-edit me-2"></i>
-        Enter Results
-    </a>
-
-    <a href="#">
+    <a href="{% url 'add_result' %}">
+    <i class="fas fa-edit"></i>
+    Enter Results
+</a>
+    <a href="{% url 'performance_detail' %}">
         <i class="fas fa-chart-line me-2"></i>
         Performance
     </a>
@@ -213,7 +212,7 @@
 
                             <h5>Subjects</h5>
 
-                            <h2>6</h2>
+                           {{ total_subjects }}
 
                         </div>
 
@@ -239,7 +238,7 @@
 
                             <h5>Students</h5>
 
-                            <h2>120</h2>
+                           {{ total_students }}
 
                         </div>
 
@@ -265,7 +264,7 @@
 
                             <h5>Results Entered</h5>
 
-                            <h2>85</h2>
+                           {{ total_results }}
 
                         </div>
 
@@ -291,7 +290,7 @@
 
                             <h5>Pending</h5>
 
-                            <h2>15</h2>
+                            {{ pending_results }}
 
                         </div>
 
@@ -362,6 +361,16 @@
     </div>
 
 </div>
+
+{% if result.status == "Pending" %}
+<span class="badge bg-warning">
+    Pending Approval
+</span>
+{% else %}
+<span class="badge bg-success">
+    Approved
+</span>
+{% endif %}
 
 </body>
 </html>

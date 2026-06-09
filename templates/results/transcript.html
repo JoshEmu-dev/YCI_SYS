@@ -20,8 +20,8 @@
 <style>
 
     :root{
-        --burnt-orange:#cc5500;
-        --orange:#ff7f32;
+        --burnt-orange: #349bf1;
+        --orange: #32b0ff;
         --green:#2e8b57;
         --light-blue:#4fc3f7;
         --background:#f4f8fb;
@@ -203,17 +203,24 @@
 
             <div class="col-md-6">
 
-                <p>
-                    <strong>Programme:</strong>
-                    {{ student.programme }}
-                </p>
+    <p>
+        <strong>Programme:</strong>
+        {{ student.programme }}
+    </p>
 
-                <p>
-                    <strong>Year of Study:</strong>
-                    {{ student.year_of_study }}
-                </p>
+    <p>
+        <strong>Year of Study:</strong>
+        {{ student.year_of_study }}
+    </p>
 
-            </div>
+    {% if performance %}
+    <p>
+        <strong>Semester:</strong>
+        {{ performance.semester }}
+    </p>
+    {% endif %}
+
+</div>
 
         </div>
 
@@ -281,14 +288,44 @@
 
     <div class="summary-card">
 
-        <h5>Overall Academic Performance</h5>
+    <h4>
+        <i class="fas fa-chart-line"></i>
+        Overall Academic Performance
+    </h4>
 
-        <h3>
-            Average GPA:
-            {{ average_gpa|floatformat:2 }}
-        </h3>
+    {% if performance %}
+
+    <div class="row mt-3">
+
+        <div class="col-md-3">
+            <h6>Total Marks</h6>
+            <h3>{{ performance.total_marks }}</h3>
+        </div>
+
+        <div class="col-md-3">
+            <h6>Average</h6>
+            <h3>{{ performance.average }}</h3>
+        </div>
+
+        <div class="col-md-3">
+            <h6>GPA</h6>
+            <h3>{{ performance.gpa }}</h3>
+        </div>
+
+        <div class="col-md-3">
+            <h6>Grade</h6>
+            <h3>{{ performance.grade }}</h3>
+        </div>
 
     </div>
+
+    {% else %}
+
+    <h5>No performance record available.</h5>
+
+    {% endif %}
+
+</div>
 
     <div class="text-center mt-4 no-print">
 

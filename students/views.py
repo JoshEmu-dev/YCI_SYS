@@ -7,6 +7,13 @@ from openpyxl import Workbook
 from .models import Student
 from .forms import StudentForm
 from results.models import Result
+from django.contrib.auth.decorators import login_required
+from django.db.models import Avg
+from subjects.models import Subject
+
+
+
+
 
 
 
@@ -267,3 +274,70 @@ def export_students_excel(request):
     workbook.save(response)
 
     return response
+
+def student_detail(request, pk):
+    student = get_object_or_404(Student, pk=pk)
+
+    return render(
+        request,
+        "students/student_detail.html",
+        {"student": student}
+    )
+
+@login_required
+def student_dashboard(request):
+
+    student = Student.objects.filter(
+        user=request.user
+    ).first()
+
+    if not student:
+        return render(
+            request,
+            'dashboard/student_dashboard.html',
+        )
+
+    results = Result.objects.filter(
+        student=student
+    )
+
+    total_courses = results.count()
+
+    average_score = results.aggregate(
+        Avg('total')
+    )['total__avg'] or 0
+
+    current_gpa = results.aggregate(
+        Avg('gpa')
+    )['gpa__avg'] or 0
+
+    recent_results = results.order_by(
+        '-created_at'
+    )[:5]
+
+    context = {
+        'student': student,
+        'current_gpa': round(current_gpa, 2),
+        'total_courses': total_courses,
+        'average_score': round(average_score, 1),
+        'recent_results': recent_results,
+    }
+
+    return render(
+        request,
+        'dashboard/student_dashboard.html',
+        context
+    )
+
+@login_required
+def my_courses(request):
+
+    courses = Subject.objects.all()
+
+    return render(
+        request,
+        'students/my_courses.html',
+        {
+            'courses': courses
+        }
+    )

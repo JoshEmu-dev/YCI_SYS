@@ -1,4 +1,9 @@
 from django.contrib import admin
 from .models import Parent
 
-admin.site.register(Parent)
+
+@admin.register(Parent)
+class ParentAdmin(admin.ModelAdmin):
+    list_display = (
+        'full_name',
+    )
