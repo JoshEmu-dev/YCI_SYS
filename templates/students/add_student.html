@@ -276,212 +276,228 @@
 
         </div>
 
-        <div class="form-body">
+<div class="form-body">
 
-            <form method="POST">
+    <form method="POST">
+        {% csrf_token %}
 
-                {% csrf_token %}
+        {% if form.errors %}
+        <div class="alert alert-danger">
+            <strong>Form Errors:</strong>
+    {{ form.errors }}
+        </div>
+        {% endif %}
 
-                <div class="section-title">
-                    Personal Information
+
+        <!-- PERSONAL INFORMATION -->
+        <div class="section-title">
+            Personal Information
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-6">
+                <div class="field-group">
+                    <label>Registration Number</label>
+                    <div class="input-wrapper">
+                        <div class="input-icon">
+                            <i class="fas fa-id-badge"></i>
+                        </div>
+                        {{ form.reg_no }}
+                    </div>
                 </div>
+            </div>
 
-                <div class="row">
-
-                    <div class="col-md-6">
-                        <div class="field-group">
-
-                            <label>Registration Number</label>
-
-                            <div class="input-wrapper">
-
-                                <div class="input-icon">
-                                    <i class="fas fa-id-badge"></i>
-                                </div>
-
-                                {{ form.reg_no }}
-
-                            </div>
-
-                            {{ form.reg_no.errors }}
-
+            <div class="col-md-6">
+                <div class="field-group">
+                    <label>Gender</label>
+                    <div class="input-wrapper">
+                        <div class="input-icon">
+                            <i class="fas fa-venus-mars"></i>
                         </div>
+                        {{ form.gender }}
                     </div>
-
-                    <div class="col-md-6">
-                        <div class="field-group">
-
-                            <label>Gender</label>
-
-                            <div class="input-wrapper">
-
-                                <div class="input-icon">
-                                    <i class="fas fa-venus-mars"></i>
-                                </div>
-
-                                {{ form.gender }}
-
-                            </div>
-
-                            {{ form.gender.errors }}
-
-                        </div>
-                    </div>
-
-                    <div class="col-md-6">
-                        <div class="field-group">
-
-                            <label>First Name</label>
-
-                            <div class="input-wrapper">
-
-                                <div class="input-icon">
-                                    <i class="fas fa-user"></i>
-                                </div>
-
-                                {{ form.first_name }}
-
-                            </div>
-
-                            {{ form.first_name.errors }}
-
-                        </div>
-                    </div>
-
-                    <div class="col-md-6">
-                        <div class="field-group">
-
-                            <label>Last Name</label>
-
-                            <div class="input-wrapper">
-
-                                <div class="input-icon">
-                                    <i class="fas fa-user"></i>
-                                </div>
-
-                                {{ form.last_name }}
-
-                            </div>
-
-                            {{ form.last_name.errors }}
-
-                        </div>
-                    </div>
-
-                    <div class="col-md-12">
-                        <div class="field-group">
-
-                            <label>Date of Birth</label>
-
-                            <div class="input-wrapper">
-
-                                <div class="input-icon">
-                                    <i class="fas fa-calendar"></i>
-                                </div>
-
-                                {{ form.date_of_birth }}
-
-                            </div>
-
-                            {{ form.date_of_birth.errors }}
-
-                        </div>
-                    </div>
-
                 </div>
+            </div>
 
-                <div class="divider"></div>
-
-                <div class="section-title">
-                    Academic Information
-                </div>
-
-                <div class="row">
-
-                    <div class="col-md-8">
-                        <div class="field-group">
-
-                            <label>Programme</label>
-
-                            <div class="input-wrapper">
-
-                                <div class="input-icon">
-                                    <i class="fas fa-book-open"></i>
-                                </div>
-
-                                {{ form.programme }}
-
-                            </div>
-
-                            {{ form.programme.errors }}
-
+            <div class="col-md-6">
+                <div class="field-group">
+                    <label>First Name</label>
+                    <div class="input-wrapper">
+                        <div class="input-icon">
+                            <i class="fas fa-user"></i>
                         </div>
+                        {{ form.first_name }}
                     </div>
+                </div>
+            </div>
 
-                    <div class="col-md-4">
-                        <div class="field-group">
-
-                            <label>Year of Study</label>
-
-                            <div class="input-wrapper">
-
-                                <div class="input-icon">
-                                    <i class="fas fa-layer-group"></i>
-                                </div>
-
-                                {{ form.year_of_study }}
-
-                            </div>
-
-                            {{ form.year_of_study.errors }}
-
+            <div class="col-md-6">
+                <div class="field-group">
+                    <label>Last Name</label>
+                    <div class="input-wrapper">
+                        <div class="input-icon">
+                            <i class="fas fa-user"></i>
                         </div>
+                        {{ form.last_name }}
                     </div>
-
                 </div>
+            </div>
 
-                <div class="info-box">
-
-                    <strong>
-                        <i class="fas fa-info-circle"></i>
-                        Registration Guidelines
-                    </strong>
-
-                    <ul>
-                        <li>Registration Number must be unique.</li>
-                        <li>Enter the student's official programme.</li>
-                        <li>Verify date of birth before saving.</li>
-                        <li>Ensure year of study is correct.</li>
-                    </ul>
-
+            <div class="col-md-12">
+                <div class="field-group">
+                    <label>Date of Birth</label>
+                    <div class="input-wrapper">
+                        <div class="input-icon">
+                            <i class="fas fa-calendar"></i>
+                        </div>
+                        {{ form.date_of_birth }}
+                    </div>
                 </div>
-
-                <div class="d-flex justify-content-between">
-
-                    <a href="{% url 'student_list' %}"
-                       class="btn btn-secondary btn-back">
-
-                        <i class="fas fa-arrow-left"></i>
-
-                        Back
-
-                    </a>
-
-                    <button type="submit"
-                            class="btn btn-save">
-
-                        <i class="fas fa-save"></i>
-
-                        Save Student
-
-                    </button>
-
-                </div>
-
-            </form>
+            </div>
 
         </div>
 
+        <div class="divider"></div>
+
+        <!-- CONTACT INFORMATION -->
+        <div class="section-title">
+            Contact Information
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-6">
+                <div class="field-group">
+                    <label>Email Address</label>
+                    <div class="input-wrapper">
+                        <div class="input-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        {{ form.email }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="field-group">
+                    <label>Phone Number</label>
+                    <div class="input-wrapper">
+                        <div class="input-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        {{ form.phone_number }}
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- ACADEMIC INFORMATION -->
+        <div class="section-title">
+            Academic Information
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-6">
+                <div class="field-group">
+                    <label>Programme</label>
+                    <div class="input-wrapper">
+                        <div class="input-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        {{ form.programme }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="field-group">
+                    <label>Intake</label>
+                    <div class="input-wrapper">
+                        <div class="input-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        {{ form.intake }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="field-group">
+                    <label>Academic Year</label>
+                    <div class="input-wrapper">
+                        <div class="input-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        {{ form.academic_year }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="field-group">
+                    <label>Semester</label>
+                    <div class="input-wrapper">
+                        <div class="input-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        {{ form.semester }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-12">
+                <div class="field-group">
+                    <label>Year of Study</label>
+                    <div class="input-wrapper">
+                        <div class="input-icon">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        {{ form.year_of_study }}
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="info-box">
+            <strong>
+                <i class="fas fa-info-circle"></i>
+                Registration Guidelines
+            </strong>
+
+            <ul>
+                <li>Registration Number must be unique.</li>
+                <li>Email address should be valid.</li>
+                <li>Phone number should include country code.</li>
+                <li>Select the correct Programme.</li>
+                <li>Select the correct Academic Year.</li>
+                <li>Select the correct Semester.</li>
+            </ul>
+        </div>
+
+        <div class="d-flex justify-content-between">
+
+            <a href="{% url 'student_list' %}"
+               class="btn btn-secondary btn-back">
+                <i class="fas fa-arrow-left"></i>
+                Back
+            </a>
+
+            <button type="submit" class="btn btn-save">
+                <i class="fas fa-save"></i>
+                Save Student
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
     </div>
 
 </div>

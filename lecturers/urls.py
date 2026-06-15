@@ -1,6 +1,4 @@
 from django.urls import path
-
-import performance
 from .views import *
 
 urlpatterns = [
@@ -35,19 +33,22 @@ urlpatterns = [
         name='delete_lecturer'
     ),
 
-path(
-    'subjects/',
-    my_subjects,
-    name='my_subjects'
-),
+    path(
+        'my-courses/',
+        my_courses,
+        name='my_courses'
+    ),
 
-path(
-    'students/',
-    my_students,
-    name='my_students'
-),
-    path('performance/',
+    path(
+        'students/',
+        my_students,
+        name='my_students'
+    ),
+
+    path(
+        'performance/',
         performance_detail,
-        name='performance_detail')
+        name='performance_detail'
+    ),
 
 ]

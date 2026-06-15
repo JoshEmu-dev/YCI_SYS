@@ -7,14 +7,27 @@ class ResultAdmin(admin.ModelAdmin):
 
     list_display = (
         'student',
-        'subject',
+        'course_unit',
         'semester',
         'total',
         'grade',
-        'gpa'
+        'gpa',
+        'status'
     )
 
     list_filter = (
         'semester',
-        'grade'
+        'grade',
+        'course_unit',
+    )
+
+    search_fields = (
+        'student__reg_no',
+        'student__first_name',
+        'student__last_name',
+        'course_unit__name'
+    )
+
+    ordering = (
+        '-id',
     )

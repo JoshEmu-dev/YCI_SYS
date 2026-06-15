@@ -23,14 +23,13 @@ from django.urls import path, include
 urlpatterns = [
 
     path('admin/', admin.site.urls),
-
     path('', include('accounts.urls')),
     path('', include('dashboard.urls')),
     path('students/',include('students.urls')),
-    path('subjects/',include('subjects.urls')),
+    path('course-units/', include('course_unit.urls')),
     path('results/',include('results.urls')),
     path('lecturers/',include('lecturers.urls')),
-    path('courses/',include('courses.urls') ),
+    path('course_unit/',include('course_unit.urls')),
     path('reports/', include('reports.urls')),
     path('reports/', include(('reports.urls', 'reports'), namespace='reports')),
     path('parents/',include('parents.urls')),

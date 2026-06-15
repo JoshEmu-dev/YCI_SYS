@@ -60,7 +60,7 @@ path(
     ),
 
 path(
-        'my-courses/',
+        'my-course_unit/',
         my_courses,
         name='my_courses'
     ),

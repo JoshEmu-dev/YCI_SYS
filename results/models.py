@@ -1,108 +1,117 @@
 from django.db import models
+from django.core.exceptions import ValidationError
+
 from students.models import Student
-from subjects.models import Subject
 from semesters.models import Semester
-from performance.models import Performance
-from django.db.models import Avg, Sum
+from course_unit.models import Course
 
 
 class Result(models.Model):
 
-    student = models.ForeignKey(
-        Student,
-        on_delete=models.CASCADE
-    )
+    STATUS_CHOICES = [
+        ('Pending', 'Pending'),
+        ('Approved', 'Approved'),
+    ]
 
-    subject = models.ForeignKey(
-        Subject,
-        on_delete=models.CASCADE
-    )
+    student = models.ForeignKey(Student, on_delete=models.CASCADE)
+    course_unit = models.ForeignKey(Course,on_delete=models.CASCADE)
+    semester = models.ForeignKey(Semester, on_delete=models.CASCADE)
 
-    semester = models.ForeignKey(
-        Semester,
-        on_delete=models.CASCADE
-    )
+    coursework1 = models.FloatField(default=0)
+    coursework2 = models.FloatField(default=0)
+    coursework3 = models.FloatField(default=0)
+    coursework4 = models.FloatField(default=0)
 
-    coursework = models.FloatField(default=0)
     test = models.FloatField(default=0)
     exam = models.FloatField(default=0)
 
-    total = models.FloatField(
-        blank=True,
-        null=True
-    )
+    total_coursework = models.FloatField(blank=True, null=True)
+    total = models.FloatField(blank=True, null=True)
 
-    grade = models.CharField(
-        max_length=2,
-        blank=True
-    )
+    grade = models.CharField(max_length=2, blank=True)
+    gpa = models.FloatField(blank=True, null=True)
 
-    gpa = models.FloatField(
-        blank=True,
-        null=True
-    )
-
-    remark = models.CharField(
-        max_length=20,
-        blank=True
-    )
+    remark = models.CharField(max_length=20, blank=True)
 
     status = models.CharField(
         max_length=20,
-        choices=[
-            ('Pending', 'Pending'),
-            ('Approved', 'Approved'),
-        ],
+        choices=STATUS_CHOICES,
         default='Pending'
     )
 
-    created_at = models.DateTimeField(
-        auto_now_add=True
-    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
 
-    updated_at = models.DateTimeField(
-        auto_now=True
-    )
+    @property
+    def coursework(self):
+        return round(self.total_coursework or 0, 1)
+
+    # ADD IT HERE
+    def clean(self):
+
+        for mark in [
+            self.coursework1,
+            self.coursework2,
+            self.coursework3,
+            self.coursework4
+        ]:
+
+            if mark < 0 or mark > 15:
+                raise ValidationError(
+                    "Each coursework mark must be between 0 and 15."
+                )
+
+        if self.test < 0 or self.test > 15:
+            raise ValidationError(
+                "Test mark must be between 0 and 15."
+            )
+
+        if self.exam < 0 or self.exam > 70:
+            raise ValidationError(
+                "Exam mark must be between 0 and 70."
+            )
+    @staticmethod
+    def calculate_grade(total):
+
+        if total >= 90:
+            return "A+", 5.0
+        elif total >= 80:
+            return "A", 4.5
+        elif total >= 75:
+            return "B+", 4.0
+        elif total >= 70:
+            return "B", 3.5
+        elif total >= 60:
+            return "C+", 3.0
+        elif total >= 55:
+            return "D+", 2.5
+        elif total >= 50:
+            return "E", 2.0
+
+        return "F", 0.0
 
     def save(self, *args, **kwargs):
 
+        self.clean()
+
+        # Average coursework out of 15
+        self.total_coursework = (
+            self.coursework1 +
+            self.coursework2 +
+            self.coursework3 +
+            self.coursework4
+        ) / 4
+
+        # Final mark out of 100
         self.total = (
-            self.coursework +
+            self.total_coursework +
             self.test +
             self.exam
         )
 
-        if self.total >= 90:
-            self.grade = 'A+'
-            self.gpa = 5.0
-
-        elif self.total >= 80:
-            self.grade = 'A'
-            self.gpa = 4.5
-
-        elif self.total >= 75:
-            self.grade = 'B+'
-            self.gpa = 4.0
-
-        elif self.total >= 70:
-            self.grade = 'B'
-            self.gpa = 3.5
-
-        elif self.total >= 60:
-            self.grade = 'C+'
-            self.gpa = 3.0
-
-        elif self.total >= 55:
-            self.grade = 'D+'
-            self.gpa = 2.5
-
-        elif self.total >= 50:
-            self.grade = 'E'
-            self.gpa = 2.0
-
-        else:
-            self.grade = 'F'
-            self.gpa = 0.0
+        self.grade, self.gpa = self.calculate_grade(
+            self.total
+        )
 
         self.remark = (
             "PASS"
@@ -112,64 +121,19 @@ class Result(models.Model):
 
         super().save(*args, **kwargs)
 
-        student_results = Result.objects.filter(
-            student=self.student,
-            semester=self.semester
-        )
-
-        total_marks = student_results.aggregate(
-            Sum('total')
-        )['total__sum'] or 0
-
-        average = student_results.aggregate(
-            Avg('total')
-        )['total__avg'] or 0
-
-        gpa = student_results.aggregate(
-            Avg('gpa')
-        )['gpa__avg'] or 0
-
-        if average >= 90:
-            grade = "A+"
-        elif average >= 80:
-            grade = "A"
-        elif average >= 75:
-            grade = "B+"
-        elif average >= 70:
-            grade = "B"
-        elif average >= 60:
-            grade = "C+"
-        elif average >= 55:
-            grade = "D+"
-        elif average >= 50:
-            grade = "E"
-        else:
-            grade = "F"
-
-        Performance.objects.update_or_create(
-            student=self.student,
-            semester=self.semester,
-            defaults={
-                'total_marks': total_marks,
-                'average': average,
-                'gpa': gpa,
-                'grade': grade,
-            }
-        )
-
     def __str__(self):
-        return f"{self.student} - {self.subject}"
+        return f"{self.student} - {self.course_unit}"
 
     class Meta:
 
         unique_together = (
             'student',
-            'subject',
+            'course_unit',
             'semester'
         )
 
         ordering = ['-id']
 
         verbose_name = "Result"
-
         verbose_name_plural = "Results"
+

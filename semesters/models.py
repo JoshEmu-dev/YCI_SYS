@@ -7,6 +7,7 @@ class Semester(models.Model):
     SEMESTER_CHOICES = (
         ('Semester I', 'Semester I'),
         ('Semester II', 'Semester II'),
+        ('Semester III', 'Semester III'),
     )
 
     name = models.CharField(

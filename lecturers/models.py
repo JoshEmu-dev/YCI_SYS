@@ -1,12 +1,13 @@
 from django.db import models
 from accounts.models import User
 
+
 class Lecturer(models.Model):
 
     user = models.OneToOneField(
         User,
         on_delete=models.CASCADE,
-        related_name='lecturer',
+        related_name="lecturer",
         null=True,
         blank=True
     )
@@ -17,46 +18,68 @@ class Lecturer(models.Model):
         blank=True
     )
 
-    first_name = models.CharField(max_length=100)
-    last_name = models.CharField(max_length=100)
+    first_name = models.CharField(
+        max_length=100
+    )
 
-    email = models.EmailField()
+    last_name = models.CharField(
+        max_length=100
+    )
 
-    phone_number = models.CharField(max_length=20)
+    email = models.EmailField(
+        unique=True
+    )
 
-    department = models.CharField(max_length=100)
+    phone_number = models.CharField(
+        max_length=20
+    )
 
-    qualification = models.CharField(max_length=100)
+    department = models.CharField(
+        max_length=100
+    )
+
+    qualification = models.CharField(
+        max_length=100
+    )
 
     created_at = models.DateTimeField(
         auto_now_add=True
     )
 
+    class Meta:
+        ordering = ["first_name", "last_name"]
+
     def save(self, *args, **kwargs):
 
         if not self.staff_id:
 
-            last_lecturer = Lecturer.objects.order_by(
-                '-id'
-            ).first()
+            last_lecturer = Lecturer.objects.order_by("-id").first()
 
-            if last_lecturer:
+            if (
+                last_lecturer
+                and last_lecturer.staff_id
+            ):
+                try:
+                    last_number = int(
+                        last_lecturer.staff_id.split("-")[-1]
+                    )
+                    next_number = last_number + 1
 
-                last_id = int(
-                    last_lecturer.staff_id.split('-')[-1]
-                )
-
-                new_id = last_id + 1
+                except ValueError:
+                    next_number = 1
 
             else:
-
-                new_id = 1
+                next_number = 1
 
             self.staff_id = (
-                f"YCI-LEC-{new_id:03d}"
+                f"YCI-LEC-{next_number:03d}"
             )
 
         super().save(*args, **kwargs)
 
+    @property
+    def full_name(self):
+        return f"{self.first_name} {self.last_name}"
+
     def __str__(self):
-        return f"{self.staff_id} - {self.first_name} {self.last_name}"
+        return f"{self.staff_id} - {self.full_name}"

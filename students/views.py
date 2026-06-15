@@ -1,103 +1,81 @@
-from django.shortcuts import (render,redirect,get_object_or_404)
-from django.db.models import Avg
-from datetime import date
-from django.http import HttpResponse
-from reportlab.pdfgen import canvas
-from openpyxl import Workbook
+from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib.auth.decorators import login_required
+from django.db.models import Avg, Q
 from .models import Student
 from .forms import StudentForm
 from results.models import Result
-from django.contrib.auth.decorators import login_required
-from django.db.models import Avg
-from subjects.models import Subject
+from course_unit.models import Course
+from django.http import HttpResponse
+from openpyxl import Workbook
 
 
 
 
-
-
-
+@login_required
 def student_list(request):
+    query = request.GET.get('q', '')
 
     students = Student.objects.all()
 
-    male_count = students.filter(
-        gender="Male"
-    ).count()
-
-    female_count = students.filter(
-        gender="Female"
-    ).count()
+    if query:
+        students = students.filter(
+            Q(reg_no__icontains=query) |
+            Q(first_name__icontains=query) |
+            Q(last_name__icontains=query) |
+            Q(email__icontains=query)
+        )
 
     context = {
-        "students": students,
-        "male_count": male_count,
-        "female_count": female_count,
+        'students': students,
+        'query': query,
+        'male_count': students.filter(gender='Male').count(),
+        'female_count': students.filter(gender='Female').count(),
     }
 
     return render(
         request,
-        "students/student_list.html",
+        'students/student_list.html',
         context
     )
 
 
+@login_required
 def add_student(request):
 
-    if request.method == "POST":
-
-        form = StudentForm(
-            request.POST
-        )
+    if request.method == 'POST':
+        form = StudentForm(request.POST)
 
         if form.is_valid():
-
             form.save()
-
-            return redirect(
-                'student_list'
-            )
+            return redirect('student_list')
 
     else:
-
         form = StudentForm()
 
     return render(
         request,
         'students/add_student.html',
-        {
-            'form': form
-        }
+        {'form': form}
     )
 
 
+@login_required
 def edit_student(request, pk):
 
-    student = get_object_or_404(
-        Student,
-        pk=pk
-    )
+    student = get_object_or_404(Student, pk=pk)
 
-    if request.method == "POST":
-
+    if request.method == 'POST':
         form = StudentForm(
             request.POST,
             instance=student
         )
 
         if form.is_valid():
-
             form.save()
-
-            return redirect(
-                'student_list'
-            )
+            return redirect('student_list')
 
     else:
-
-        form = StudentForm(
-            instance=student
-        )
+        form = StudentForm(instance=student)
 
     return render(
         request,
@@ -109,30 +87,87 @@ def edit_student(request, pk):
     )
 
 
+@login_required
 def delete_student(request, pk):
 
-    student = get_object_or_404(
-        Student,
-        pk=pk
-    )
+    student = get_object_or_404(Student, pk=pk)
 
-    if request.method == "POST":
-
+    if request.method == 'POST':
         student.delete()
-
-        return redirect(
-            'student_list'
-        )
+        return redirect('student_list')
 
     return render(
         request,
         'students/delete_student.html',
+        {'student': student}
+    )
+
+
+@login_required
+def student_detail(request, pk):
+
+    student = get_object_or_404(Student, pk=pk)
+
+    return render(
+        request,
+        'students/student_detail.html',
+        {'student': student}
+    )
+
+
+@login_required
+def my_courses(request):
+
+    courses = Course.objects.all()
+
+    return render(
+        request,
+        'students/my_courses.html',
         {
-            'student': student
+            'courses': courses
         }
     )
 
 
+@login_required
+def student_dashboard(request):
+
+    student = Student.objects.filter(
+        user=request.user
+    ).first()
+
+    if not student:
+        return render(
+            request,
+            'dashboard/student_dashboard.html'
+        )
+
+    results = Result.objects.filter(
+        student=student
+    )
+
+    current_gpa = results.aggregate(
+        Avg('gpa')
+    )['gpa__avg'] or 0
+
+    average_score = results.aggregate(
+        Avg('total')
+    )['total__avg'] or 0
+
+    context = {
+        'student': student,
+        'current_gpa': round(current_gpa, 2),
+        'average_score': round(average_score, 2),
+        'total_courses': results.count(),
+        'recent_results': results.order_by('-id')[:5]
+    }
+
+    return render(
+        request,
+        'dashboard/student_dashboard.html',
+        context
+    )
+@login_required
 def student_transcript(request, pk):
 
     student = get_object_or_404(
@@ -145,36 +180,27 @@ def student_transcript(request, pk):
     )
 
     average_gpa = results.aggregate(
-        Avg('gpa')
-    )['gpa__avg'] or 0
+        Avg("gpa")
+    )["gpa__avg"] or 0
 
-    cgpa = round(
-        average_gpa,
-        2
-    )
+    cgpa = round(average_gpa, 2)
 
     if cgpa >= 4.5:
         remark = "Excellent"
-
     elif cgpa >= 3.5:
         remark = "Very Good"
-
     elif cgpa >= 2.5:
         remark = "Good"
-
     elif cgpa >= 2.0:
         remark = "Fair"
-
     else:
         remark = "Poor"
 
     context = {
         "student": student,
         "results": results,
-        "average_gpa": average_gpa,
         "cgpa": cgpa,
         "remark": remark,
-        "date_generated": date.today(),
     }
 
     return render(
@@ -184,49 +210,25 @@ def student_transcript(request, pk):
     )
 
 def export_students_pdf(request):
+    students = Student.objects.all()
+
+    content = "STUDENT LIST\n\n"
+
+    for student in students:
+        content += (
+            f"{student.reg_no} - "
+            f"{student.first_name} "
+            f"{student.last_name}\n"
+        )
 
     response = HttpResponse(
-        content_type='application/pdf'
+        content,
+        content_type='text/plain'
     )
 
     response['Content-Disposition'] = (
-        'attachment; filename="students.pdf"'
+        'attachment; filename="students.txt"'
     )
-
-    p = canvas.Canvas(response)
-
-    p.setFont("Helvetica-Bold", 16)
-    p.drawString(
-        50,
-        800,
-        "YCI Student List"
-    )
-
-    y = 760
-
-    students = Student.objects.all()
-
-    p.setFont("Helvetica", 10)
-
-    for student in students:
-
-        p.drawString(
-            50,
-            y,
-            f"{student.reg_no} | "
-            f"{student.full_name} | "
-            f"{student.programme}"
-        )
-
-        y -= 20
-
-        if y < 50:
-
-            p.showPage()
-
-            y = 800
-
-    p.save()
 
     return response
 
@@ -234,110 +236,36 @@ def export_students_pdf(request):
 def export_students_excel(request):
 
     workbook = Workbook()
+    worksheet = workbook.active
+    worksheet.title = "Students"
 
-    sheet = workbook.active
-
-    sheet.title = "Students"
-
-    sheet.append([
-        "Registration No",
-        "Username",
+    worksheet.append([
+        "Reg No",
         "First Name",
         "Last Name",
         "Gender",
-        "Programme",
-        "Year"
+        "Course_unit",
     ])
 
     students = Student.objects.all()
 
     for student in students:
-
-        sheet.append([
+        worksheet.append([
             student.reg_no,
-            student.user.username if student.user else "",
             student.first_name,
             student.last_name,
             student.gender,
-            student.programme,
-            student.year_of_study
+            str(student.course_unit),
         ])
 
     response = HttpResponse(
-        content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+        content_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
     )
 
-    response['Content-Disposition'] = (
+    response["Content-Disposition"] = (
         'attachment; filename="students.xlsx"'
     )
 
     workbook.save(response)
 
     return response
-
-def student_detail(request, pk):
-    student = get_object_or_404(Student, pk=pk)
-
-    return render(
-        request,
-        "students/student_detail.html",
-        {"student": student}
-    )
-
-@login_required
-def student_dashboard(request):
-
-    student = Student.objects.filter(
-        user=request.user
-    ).first()
-
-    if not student:
-        return render(
-            request,
-            'dashboard/student_dashboard.html',
-        )
-
-    results = Result.objects.filter(
-        student=student
-    )
-
-    total_courses = results.count()
-
-    average_score = results.aggregate(
-        Avg('total')
-    )['total__avg'] or 0
-
-    current_gpa = results.aggregate(
-        Avg('gpa')
-    )['gpa__avg'] or 0
-
-    recent_results = results.order_by(
-        '-created_at'
-    )[:5]
-
-    context = {
-        'student': student,
-        'current_gpa': round(current_gpa, 2),
-        'total_courses': total_courses,
-        'average_score': round(average_score, 1),
-        'recent_results': recent_results,
-    }
-
-    return render(
-        request,
-        'dashboard/student_dashboard.html',
-        context
-    )
-
-@login_required
-def my_courses(request):
-
-    courses = Subject.objects.all()
-
-    return render(
-        request,
-        'students/my_courses.html',
-        {
-            'courses': courses
-        }
-    )

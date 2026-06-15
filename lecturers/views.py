@@ -1,26 +1,21 @@
-from django.shortcuts import (
-    render,
-    redirect,
-    get_object_or_404
-)
-
+from django.shortcuts import render, redirect, get_object_or_404
 from django.db.models import Q
+from django.contrib.auth.decorators import login_required
 
 from .models import Lecturer
 from .forms import LecturerForm
-from django.contrib.auth.decorators import login_required
-from subjects.models import Subject
+
+from course_unit.models import Course
 from students.models import Student
 from performance.models import Performance
 from results.models import Result
 
+
 @login_required
 def lecturer_dashboard(request):
 
-    total_subjects = Subject.objects.count()
-
+    total_courses = Course.objects.count()
     total_students = Student.objects.count()
-
     total_results = Result.objects.count()
 
     pending_results = max(
@@ -29,43 +24,43 @@ def lecturer_dashboard(request):
     )
 
     context = {
-        'total_subjects': total_subjects,
-        'total_students': total_students,
-        'total_results': total_results,
-        'pending_results': pending_results,
+        "total_courses": total_courses,
+        "total_students": total_students,
+        "total_results": total_results,
+        "pending_results": pending_results,
     }
 
     return render(
         request,
-        'lecturers/lecturer_dashboard.html',
+        "lecturers/lecturer_dashboard.html",
         context
     )
+
+
 @login_required
 def lecturer_list(request):
 
     lecturers = Lecturer.objects.all()
 
-    search = request.GET.get('search')
+    search = request.GET.get("search")
 
     if search:
-
         lecturers = lecturers.filter(
-
             Q(first_name__icontains=search) |
             Q(last_name__icontains=search) |
             Q(email__icontains=search) |
             Q(staff_id__icontains=search) |
             Q(department__icontains=search)
-
         )
 
     return render(
         request,
-        'lecturers/lecturer_list.html',
+        "lecturers/lecturer_list.html",
         {
-            'lecturers': lecturers
+            "lecturers": lecturers
         }
     )
+
 
 @login_required
 def add_lecturer(request):
@@ -75,24 +70,20 @@ def add_lecturer(request):
         form = LecturerForm(request.POST)
 
         if form.is_valid():
-
             form.save()
-
-            return redirect(
-                'lecturer_list'
-            )
+            return redirect("lecturer_list")
 
     else:
-
         form = LecturerForm()
 
     return render(
         request,
-        'lecturers/add_lecturer.html',
+        "lecturers/add_lecturer.html",
         {
-            'form': form
+            "form": form
         }
     )
+
 
 @login_required
 def edit_lecturer(request, id):
@@ -110,12 +101,8 @@ def edit_lecturer(request, id):
         )
 
         if form.is_valid():
-
             form.save()
-
-            return redirect(
-                'lecturer_list'
-            )
+            return redirect("lecturer_list")
 
     else:
 
@@ -125,12 +112,13 @@ def edit_lecturer(request, id):
 
     return render(
         request,
-        'lecturers/edit_lecturer.html',
+        "lecturers/edit_lecturer.html",
         {
-            'form': form,
-            'lecturer': lecturer
+            "form": form,
+            "lecturer": lecturer
         }
     )
+
 
 @login_required
 def delete_lecturer(request, id):
@@ -141,33 +129,31 @@ def delete_lecturer(request, id):
     )
 
     if request.method == "POST":
-
         lecturer.delete()
-
-        return redirect(
-            'lecturer_list'
-        )
+        return redirect("lecturer_list")
 
     return render(
         request,
-        'lecturers/delete_lecturer.html',
+        "lecturers/delete_lecturer.html",
         {
-            'lecturer': lecturer
+            "lecturer": lecturer
         }
     )
+
 
 @login_required
-def my_subjects(request):
+def my_courses(request):
 
-    subjects = Subject.objects.all()
+    courses = Course.objects.all()
 
     return render(
         request,
-        'lecturers/my_subjects.html',
+        "lecturers/my_courses.html",
         {
-            'subjects': subjects
+            "courses": courses
         }
     )
+
 
 @login_required
 def my_students(request):
@@ -176,21 +162,22 @@ def my_students(request):
 
     return render(
         request,
-        'lecturers/my_students.html',
+        "lecturers/my_students.html",
         {
-            'students': students
+            "students": students
         }
     )
 
 
+@login_required
 def performance_detail(request):
+
     performances = Performance.objects.all()
 
     return render(
         request,
-        'performance/performance_detail.html',
+        "performance/performance_detail.html",
         {
-            'performances': performances
+            "performances": performances
         }
     )
-

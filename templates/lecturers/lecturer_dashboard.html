@@ -158,9 +158,9 @@
         Dashboard
     </a>
 
-    <a href="{% url 'my_subjects' %}" class="menu-link">
+    <a href="{% url 'my_courses' %}" class="menu-link">
     <i class="fas fa-book"></i>
-    <span>My Subjects</span>
+    <span>My Course Units</span>
 </a>
 
     <a href="{% url 'my_students' %}">
@@ -210,9 +210,8 @@
 
                         <div>
 
-                            <h5>Subjects</h5>
-
-                           {{ total_subjects }}
+                            <h5>Course Units</h5>
+                            {{ total_courses }}
 
                         </div>
 

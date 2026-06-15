@@ -322,84 +322,149 @@
 
         <div class="row g-0">
 
-          <!-- Registration Number -->
-          <div class="col-md-6 pe-md-3">
-            <div class="field-wrap">
-              <label class="field-label">Registration Number <span class="req">*</span></label>
-              <div class="input-shell mono-shell">
-                <div class="field-icon"><i class="fas fa-id-badge"></i></div>
+    <!-- Registration Number -->
+    <div class="col-md-6 pe-md-3">
+        <div class="field-wrap">
+            <label class="field-label">
+                Registration Number <span class="req">*</span>
+            </label>
+            <div class="input-shell mono-shell">
+                <div class="field-icon">
+                    <i class="fas fa-id-badge"></i>
+                </div>
                 {{ form.reg_no }}
-              </div>
             </div>
-          </div>
-
-          <!-- Gender -->
-          <div class="col-md-6 ps-md-3">
-            <div class="field-wrap">
-              <label class="field-label">Gender <span class="req">*</span></label>
-              <div class="input-shell">
-                <div class="field-icon"><i class="fas fa-venus-mars"></i></div>
-                {{ form.gender }}
-              </div>
-            </div>
-          </div>
-
-          <!-- First Name -->
-          <div class="col-md-6 pe-md-3">
-            <div class="field-wrap">
-              <label class="field-label">First Name <span class="req">*</span></label>
-              <div class="input-shell">
-                <div class="field-icon"><i class="fas fa-user"></i></div>
-                {{ form.first_name }}
-              </div>
-            </div>
-          </div>
-
-          <!-- Last Name -->
-          <div class="col-md-6 ps-md-3">
-            <div class="field-wrap">
-              <label class="field-label">Last Name <span class="req">*</span></label>
-              <div class="input-shell">
-                <div class="field-icon"><i class="fas fa-user"></i></div>
-                {{ form.last_name }}
-              </div>
-            </div>
-          </div>
-
-          <!-- Date of Birth -->
-          <div class="col-md-6 pe-md-3">
-            <div class="field-wrap">
-              <label class="field-label">Date of Birth</label>
-              <div class="input-shell">
-                <div class="field-icon"><i class="fas fa-calendar-alt"></i></div>
-                {{ form.date_of_birth }}
-              </div>
-            </div>
-          </div>
-
-          <!-- Phone -->
-          <div class="col-md-6 ps-md-3">
-            <div class="field-wrap">
-              <label class="field-label">Phone Number</label>
-              <div class="input-shell">
-                <div class="field-icon"><i class="fas fa-phone"></i></div>
-                {{ form.phone }}
-              </div>
-            </div>
-          </div>
-
-          <!-- Email -->
-          <div class="col-12">
-            <div class="field-wrap">
-              <label class="field-label">Email Address</label>
-              <div class="input-shell">
-                <div class="field-icon"><i class="fas fa-envelope"></i></div>
-                {{ form.email }}
-              </div>
-            </div>
-          </div>
-
         </div>
+    </div>
+
+    <!-- Gender -->
+    <div class="col-md-6 ps-md-3">
+        <div class="field-wrap">
+            <label class="field-label">
+                Gender <span class="req">*</span>
+            </label>
+            <div class="input-shell">
+                <div class="field-icon">
+                    <i class="fas fa-venus-mars"></i>
+                </div>
+                {{ form.gender }}
+            </div>
+        </div>
+    </div>
+
+    <!-- First Name -->
+    <div class="col-md-6 pe-md-3">
+        <div class="field-wrap">
+            <label class="field-label">
+                First Name <span class="req">*</span>
+            </label>
+            <div class="input-shell">
+                <div class="field-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                {{ form.first_name }}
+            </div>
+        </div>
+    </div>
+
+    <!-- Last Name -->
+    <div class="col-md-6 ps-md-3">
+        <div class="field-wrap">
+            <label class="field-label">
+                Last Name <span class="req">*</span>
+            </label>
+            <div class="input-shell">
+                <div class="field-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                {{ form.last_name }}
+            </div>
+        </div>
+    </div>
+
+    <!-- Date of Birth -->
+    <div class="col-md-6 pe-md-3">
+        <div class="field-wrap">
+            <label class="field-label">Date of Birth</label>
+            <div class="input-shell">
+                <div class="field-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                {{ form.date_of_birth }}
+            </div>
+        </div>
+    </div>
+
+    <!-- Email -->
+    <div class="col-md-6 ps-md-3">
+        <div class="field-wrap">
+            <label class="field-label">Email Address</label>
+            <div class="input-shell">
+                <div class="field-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                {{ form.email }}
+            </div>
+        </div>
+    </div>
+
+    <!-- Phone Number -->
+    <div class="col-md-6 pe-md-3">
+        <div class="field-wrap">
+            <label class="field-label">Phone Number</label>
+            <div class="input-shell">
+                <div class="field-icon">
+                    <i class="fas fa-phone"></i>
+                </div>
+                {{ form.phone_number }}
+            </div>
+        </div>
+    </div>
+
+    <!-- Intake -->
+    <div class="col-md-6 ps-md-3">
+        <div class="field-wrap">
+            <label class="field-label">Intake</label>
+            <div class="input-shell">
+                <div class="field-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                {{ form.intake }}
+            </div>
+        </div>
+    </div>
+
+    <!-- Programme -->
+    <div class="col-md-6 pe-md-3">
+        <div class="field-wrap">
+            <label class="field-label">
+                Programme <span class="req">*</span>
+            </label>
+            <div class="input-shell">
+                <div class="field-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                {{ form.programme }}
+            </div>
+        </div>
+    </div>
+
+    <!-- Year of Study -->
+    <div class="col-md-6 ps-md-3">
+        <div class="field-wrap">
+            <label class="field-label">
+                Year of Study <span class="req">*</span>
+            </label>
+            <div class="input-shell">
+                <div class="field-icon">
+                    <i class="fas fa-layer-group"></i>
+                </div>
+                {{ form.year_of_study }}
+            </div>
+        </div>
+    </div>
+
+</div>
 
         <div class="divider"></div>
 

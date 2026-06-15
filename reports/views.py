@@ -3,7 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse
 from students.models import Student
 from results.models import Result
-from courses.models import Course
+from course_unit.models import Course
 from django.db.models import Avg, Max, Min
 from reportlab.pdfgen import canvas
 from openpyxl import Workbook
@@ -65,13 +65,11 @@ def result_report(request):
 
 @login_required
 def performance_report(request):
-
     results = Result.objects.select_related(
         'student',
-        'subject',
+        'course',
         'semester'
     )
-
     total_results = results.count()
 
     average_gpa = results.aggregate(
@@ -142,11 +140,13 @@ def export_student_pdf(request):
 
     for student in students:
 
+        full_name = f"{student.first_name} {student.last_name}"
+
         p.drawString(
             50,
             y,
             f"{student.reg_no} - "
-            f"{student.full_name} - "
+            f"{full_name} - "
             f"{student.programme}"
         )
 
@@ -182,10 +182,10 @@ def export_student_excel(request):
     for student in students:
         sheet.append([
             student.reg_no,
-            student.full_name,
+            f"{student.first_name} {student.last_name}",
             student.user.username if student.user else "N/A",
             student.gender,
-            student.programme,
+            student.programme.name if student.programme else "",
             student.year_of_study
         ])
 
@@ -226,7 +226,7 @@ def export_result_pdf(request):
 
     results = Result.objects.select_related(
         'student',
-        'subject',
+        'course',
         'semester'
     )
 
@@ -274,7 +274,7 @@ def export_result_excel(request):
 
     results = Result.objects.select_related(
         'student',
-        'subject',
+        'course',
         'semester'
     )
 
@@ -282,9 +282,9 @@ def export_result_excel(request):
 
         sheet.append([
             str(result.student),
-            str(result.subject),
+            str(result.course),
             str(result.semester),
-            result.coursework,
+            result.total_coursework,
             result.test,
             result.exam,
             result.total,

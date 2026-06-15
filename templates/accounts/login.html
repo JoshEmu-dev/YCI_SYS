@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -192,7 +193,34 @@
 
             margin-bottom:8px;
         }
+        .system-logo{
+    width:180px;
+    height:180px;
 
+    margin:auto;
+    margin-bottom:20px;
+
+    background:white;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border:5px solid rgba(255,255,255,.5);
+
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+
+    overflow:hidden;
+}
+
+.logo-img{
+    width:70%;
+    height:70%;
+
+    object-fit:contain;
+}
         /* Body */
 
         .card-body{
@@ -361,8 +389,10 @@
                 <div class="card-header text-center">
 
                     <div class="system-logo">
-                        <i class="fas fa-graduation-cap"></i>
-                    </div>
+    <img src="{% static 'images/YMCA.jpg' %}"
+         alt="YMCA Logo"
+         class="logo-img">
+</div>
 
                     <h2>YCI Result System</h2>
 

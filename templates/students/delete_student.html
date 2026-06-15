@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Student</title>
+
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+
+    /* Light blue theme */
+    background: linear-gradient(
+        135deg,
+        #e0f2fe 0%,
+        #bae6fd 50%,
+        #dbeafe 100%
+    );
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.97);
+    width: 100%;
+    max-width: 550px;
+    padding: 2.5rem;
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(30, 64, 175, 0.15);
+    border-top: 5px solid #38bdf8;
+}
+
+.icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #fee2e2;
+    color: #dc2626;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+h2 {
+    text-align: center;
+    color: #0f172a;
+    margin-bottom: 15px;
+}
+
+p {
+    text-align: center;
+    color: #475569;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.student-name {
+    color: #0284c7;
+    font-weight: 700;
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    text-decoration: none;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-delete {
+    background: #dc2626;
+    color: white;
+}
+
+.btn-delete:hover {
+    background: #b91c1c;
+    transform: translateY(-2px);
+}
+
+.btn-cancel {
+    background: #38bdf8;
+    color: white;
+}
+
+.btn-cancel:hover {
+    background: #0284c7;
+    transform: translateY(-2px);
+}
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="icon">!</div>
+
+        <h2>Delete Student</h2>
+
+        <p>
+            Are you sure you want to permanently delete
+            <span class="student-name">{{ student.name }}</span>?
+            This action cannot be undone.
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="actions">
+                <button type="submit" class="btn btn-delete">
+                    Delete Student
+                </button>
+
+                <a href="{% url 'student_list' %}" class="btn btn-cancel">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

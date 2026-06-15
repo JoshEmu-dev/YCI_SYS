@@ -1,6 +1,29 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
+from django.contrib.auth import login
+from django.shortcuts import get_object_or_404, redirect
+
+
+def login_as_user(request, user_id):
+
+    if not request.user.is_superuser:
+        return redirect('login')
+
+    user = get_object_or_404(
+        User,
+        id=user_id
+    )
+
+    login(request, user)
+
+    if user.user_type == 'LECTURER':
+        return redirect('lecturer_dashboard')
+
+    elif user.user_type == 'STUDENT':
+        return redirect('student_dashboard')
+
+    return redirect('admin_dashboard')
 
 
 def login_view(request):
@@ -59,6 +82,6 @@ def logout_view(request):
     logout(request)
     messages.success(
         request,
-        "You have been logged out successfully."
+        ""
     )
     return redirect('login')
